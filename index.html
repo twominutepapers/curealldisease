@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Can AI cure all disease by 2035?</title>
   <meta name="description" content="A rough, source-backed estimate of progress toward curing all disease during the ten-year window from April 2025 to April 2035.">
   <meta property="og:title" content="Can AI cure all disease by 2035?">
@@ -13,6 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #ffffff;
@@ -21,12 +31,60 @@
       --muted: #646c76;
       --faint: #8e96a0;
       --rule: #e5e8ec;
+      --row-rule: #f0f2f5;
       --track: #eceff3;
       --accent: #164b82;
-      --accent-soft: rgba(22, 75, 130, 0.06);
+      --accent-hover: #0e355e;
+      --link-underline: #b7c8da;
+      --time-fill: #2c3138;
       --pos: #1b6b45;
       --neg: #b83227;
+      --neg-label: #8c271f;
+      --chart-grid: #edf0f3;
+      --chart-axis: #c8cfd8;
+      --chart-tick: #7c8591;
+      --chart-pace: #9da6b2;
+      --chart-area: rgba(22, 75, 130, 0.055);
+      --chart-leader: #c5cdd8;
+      --chart-leader-neg: #d79f9a;
+      --chart-label: #242a31;
+      --chart-today-guide: #cfd8e3;
+      --inset-border: #e2e6ec;
+      --inset-border-hover: #9aa7b8;
+      --inset-box-fill: rgba(22, 75, 130, 0.11);
+      --inset-box-stroke: rgba(22, 75, 130, 0.35);
       --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111316;
+      --ink: #eceff3;
+      --body: #c5cbd3;
+      --muted: #8b949f;
+      --faint: #67707b;
+      --rule: #23272e;
+      --row-rule: #1c2026;
+      --track: #22262e;
+      --accent: #6ea8e5;
+      --accent-hover: #93c1f2;
+      --link-underline: #324e6e;
+      --time-fill: #c5cbd3;
+      --pos: #56b886;
+      --neg: #e36d62;
+      --neg-label: #e99188;
+      --chart-grid: #1e2229;
+      --chart-axis: #363c46;
+      --chart-tick: #858e99;
+      --chart-pace: #5c6572;
+      --chart-area: rgba(110, 168, 229, 0.09);
+      --chart-leader: #3b4350;
+      --chart-leader-neg: #733e3a;
+      --chart-label: #d7dce3;
+      --chart-today-guide: #364559;
+      --inset-border: #282d36;
+      --inset-border-hover: #4b5566;
+      --inset-box-fill: rgba(110, 168, 229, 0.14);
+      --inset-box-stroke: rgba(110, 168, 229, 0.45);
     }
 
     *, *::before, *::after {
@@ -56,14 +114,21 @@
     a {
       color: var(--accent);
       text-decoration: underline;
-      text-decoration-color: #b7c8da;
+      text-decoration-color: var(--link-underline);
       text-underline-offset: 2.5px;
       text-decoration-thickness: 1px;
     }
 
     a:hover {
-      color: #0e355e;
-      text-decoration-color: #0e355e;
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     h1 {
@@ -73,6 +138,23 @@
       font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.18;
+    }
+
+    .theme-btn {
+      appearance: none;
+      border: 0;
+      background: none;
+      padding: 2px 0;
+      font: inherit;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
     }
 
     .intro {
@@ -130,7 +212,7 @@
     }
 
     .bar-fill.time-fill {
-      background: #2c3138;
+      background: var(--time-fill);
     }
 
     .stat-sub {
@@ -219,7 +301,7 @@
     }
 
     .inset-group:hover .inset-bg {
-      stroke: #9aa7b8;
+      stroke: var(--inset-border-hover);
     }
 
     .detail-bar {
@@ -334,7 +416,7 @@
       grid-template-columns: 74px 48px 1fr;
       gap: 4px 10px;
       padding: 8px 0;
-      border-bottom: 1px solid #f0f2f5;
+      border-bottom: 1px solid var(--row-rule);
       font-size: 13.5px;
       line-height: 1.48;
       align-items: baseline;
@@ -397,6 +479,10 @@
       line-height: 0;
     }
 
+    :root[data-theme="dark"] .views {
+      opacity: 0.72;
+    }
+
     .views img {
       height: 20px;
       width: auto;
@@ -418,7 +504,10 @@
 <body>
   <main>
     <header>
-      <h1>Can AI cure all disease by 2035?</h1>
+      <div class="title-row">
+        <h1>Can AI cure all disease by 2035?</h1>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme">Dark</button>
+      </div>
       <p class="intro">
         In April 2025, DeepMind CEO Demis Hassabis said AI might help cure all diseases
         "within the next decade or so" (<a href="https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/" target="_blank" rel="noopener noreferrer">60 Minutes</a>).
@@ -744,6 +833,20 @@
       // Chart state
       let mode = "zoom"; // "zoom" | "decade"
       let activeIndex = POINTS.findIndex((p) => p.date === "2026-08-19");
+      let hasRevealed = false;
+      let animRaf = null;
+      let dotHandles = [];
+
+      const prefersReducedMotion = () =>
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function updateSelection() {
+        dotHandles.forEach((h) => {
+          const selected = h.index === activeIndex;
+          if (h.ring) h.ring.style.display = (selected && mode === "zoom") ? "" : "none";
+          h.dot.setAttribute("r", mode === "zoom" ? (selected ? "4.4" : "3.4") : "2.3");
+        });
+      }
 
       function renderDetail(idx) {
         const p = POINTS[idx];
@@ -772,7 +875,14 @@
         return el;
       }
 
-      function renderChart() {
+      function renderChart(opts) {
+        const shouldAnimate = Boolean(opts && opts.animate && !prefersReducedMotion());
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = null;
+        }
+        dotHandles = [];
+
         const wrap = document.getElementById("chartWrap");
         const isMobile = wrap.clientWidth > 0 && wrap.clientWidth < 560;
         const W = isMobile ? 380 : 760;
@@ -811,14 +921,14 @@
             x2: W - pad.r,
             y1: y,
             y2: y,
-            stroke: v === 0 ? "#c8cfd8" : "#edf0f3",
+            stroke: v === 0 ? "var(--chart-axis)" : "var(--chart-grid)",
             "stroke-width": 1
           }));
           svg.appendChild(svgEl("text", {
             x: pad.l - 8,
             y: y + 4,
             "text-anchor": "end",
-            fill: "#7c8591",
+            fill: "var(--chart-tick)",
             "font-size": isMobile ? 10.5 : 11.5
           }, v + "%"));
         });
@@ -859,7 +969,7 @@
             x2: x,
             y1: pad.t + ph,
             y2: pad.t + ph + 4,
-            stroke: "#c8cfd8",
+            stroke: "var(--chart-axis)",
             "stroke-width": 1
           }));
           const anchor = idx === 0 ? "start" : (idx === xTicks.length - 1 && mode === "decade" ? "end" : "middle");
@@ -867,7 +977,7 @@
             x: x,
             y: pad.t + ph + 18,
             "text-anchor": anchor,
-            fill: "#7c8591",
+            fill: "var(--chart-tick)",
             "font-size": isMobile ? 10 : 11.5
           }, t.label));
         });
@@ -880,17 +990,19 @@
           y1: yOf(BASELINE),
           x2: xOf(paceEndMs),
           y2: yOf(paceEndVal),
-          stroke: "#9da6b2",
+          stroke: "var(--chart-pace)",
           "stroke-width": 1.3,
           "stroke-dasharray": "4 4"
         }));
+
+        const revealItems = [];
 
         if (mode === "zoom") {
           svg.appendChild(svgEl("text", {
             x: xOf(UPDATED_MS),
             y: yOf(paceEndVal) - 8,
             "text-anchor": "end",
-            fill: "#7c8591",
+            fill: "var(--chart-tick)",
             "font-size": isMobile ? 9.5 : 11.5
           }, "Even pace (" + Math.round(paceEndVal) + "%)"));
         } else {
@@ -902,15 +1014,15 @@
             cx: xOf(END_MS),
             cy: yOf(100),
             r: 3.5,
-            fill: "#ffffff",
-            stroke: "#8e96a0",
+            fill: "var(--bg)",
+            stroke: "var(--faint)",
             "stroke-width": 1.5
           }));
           svg.appendChild(svgEl("text", {
             x: xOf(END_MS) - 10,
             y: yOf(100) + 4,
             "text-anchor": "end",
-            fill: "#555e6a",
+            fill: "var(--muted)",
             "font-size": isMobile ? 10.5 : 12
           }, "Goal: 100% by Apr 2035"));
 
@@ -918,84 +1030,130 @@
             x: xOf(parseDate("2029-10-01")),
             y: yOf(62),
             "text-anchor": "middle",
-            fill: "#8e96a0",
+            fill: "var(--faint)",
             "font-size": isMobile ? 10 : 11.5
           }, "Even pace to 2035"));
-
-          // Subtle vertical "Today" guide
-          const todayX = xOf(UPDATED_MS);
-          svg.appendChild(svgEl("line", {
-            x1: todayX,
-            x2: todayX,
-            y1: yOf(CURRENT_PROGRESS),
-            y2: pad.t + ph,
-            stroke: "#cfd8e3",
-            "stroke-width": 1,
-            "stroke-dasharray": "2 3"
-          }));
 
           // Clear "how much left" callout in open area below the pace line
           svg.appendChild(svgEl("text", {
             x: xOf(parseDate("2031-06-01")),
             y: yOf(32),
             "text-anchor": "middle",
-            fill: "#646c76",
+            fill: "var(--muted)",
             "font-size": isMobile ? 11 : 12.5
           }, fmtPct(progLeft) + " and " + fmtYrsMos(remainDays) + " left"));
 
-          svg.appendChild(svgEl("text", {
+          // Subtle vertical "Today" guide & label (revealed as line reaches today)
+          const todayX = xOf(UPDATED_MS);
+          const todayGroup = svgEl("g", shouldAnimate ? { opacity: 0 } : {});
+          todayGroup.appendChild(svgEl("line", {
+            x1: todayX,
+            x2: todayX,
+            y1: yOf(CURRENT_PROGRESS),
+            y2: pad.t + ph,
+            stroke: "var(--chart-today-guide)",
+            "stroke-width": 1,
+            "stroke-dasharray": "2 3"
+          }));
+          todayGroup.appendChild(svgEl("text", {
             x: todayX + 10,
             y: yOf(CURRENT_PROGRESS) + 4,
             "text-anchor": "start",
-            fill: "#164b82",
+            fill: "var(--accent)",
             "font-weight": 600,
             "font-size": isMobile ? 11.5 : 13
           }, "Today: " + fmtPct(CURRENT_PROGRESS)));
+          svg.appendChild(todayGroup);
+          revealItems.push({ el: todayGroup, x: todayX, shift: false });
         }
 
         // Progress path (extend flat from last milestone to UPDATED_MS)
         const curvePts = POINTS.map((p) => ({ x: xOf(p.ms), y: yOf(p.value) }));
         curvePts.push({ x: xOf(UPDATED_MS), y: yOf(CURRENT_PROGRESS) });
 
+        // Cumulative polyline arc lengths for exact x-locked draw-in
+        const segCum = [0];
+        for (let i = 1; i < curvePts.length; i++) {
+          const dx = curvePts[i].x - curvePts[i - 1].x;
+          const dy = curvePts[i].y - curvePts[i - 1].y;
+          segCum.push(segCum[i - 1] + Math.hypot(dx, dy));
+        }
+        const totalLen = segCum[segCum.length - 1];
+
+        function arcAtX(xTarget) {
+          if (xTarget <= curvePts[0].x) return 0;
+          for (let i = 1; i < curvePts.length; i++) {
+            const x0 = curvePts[i - 1].x;
+            const x1 = curvePts[i].x;
+            if (xTarget <= x1) {
+              const frac = x1 > x0 ? (xTarget - x0) / (x1 - x0) : 1;
+              return segCum[i - 1] + frac * (segCum[i] - segCum[i - 1]);
+            }
+          }
+          return totalLen;
+        }
+
         const lineD = curvePts.map((pt, i) => (i === 0 ? "M" : "L") + pt.x.toFixed(1) + " " + pt.y.toFixed(1)).join(" ");
         const areaD = lineD +
           " L" + curvePts[curvePts.length - 1].x.toFixed(1) + " " + yOf(0).toFixed(1) +
           " L" + curvePts[0].x.toFixed(1) + " " + yOf(0).toFixed(1) + " Z";
 
-        svg.appendChild(svgEl("path", {
-          d: areaD,
-          fill: "rgba(22, 75, 130, 0.05)"
-        }));
+        const clipId = "areaRevealClip";
+        const defs = svgEl("defs");
+        const clipPath = svgEl("clipPath", { id: clipId });
+        const clipRect = svgEl("rect", {
+          x: pad.l,
+          y: pad.t,
+          width: shouldAnimate ? 0 : pw,
+          height: ph + 4
+        });
+        clipPath.appendChild(clipRect);
+        defs.appendChild(clipPath);
+        svg.appendChild(defs);
 
         svg.appendChild(svgEl("path", {
+          d: areaD,
+          fill: "var(--chart-area)",
+          "clip-path": "url(#" + clipId + ")"
+        }));
+
+        const lineEl = svgEl("path", {
           d: lineD,
           fill: "none",
-          stroke: "#164b82",
+          stroke: "var(--accent)",
           "stroke-width": 2.3,
           "stroke-linejoin": "round",
           "stroke-linecap": "round"
-        }));
+        });
+        if (shouldAnimate) {
+          lineEl.setAttribute("stroke-dasharray", totalLen.toFixed(2));
+          lineEl.setAttribute("stroke-dashoffset", totalLen.toFixed(2));
+        }
+        svg.appendChild(lineEl);
 
         // End marker for "Today" in zoom mode
         if (mode === "zoom") {
           const endX = xOf(UPDATED_MS);
           const endY = yOf(CURRENT_PROGRESS);
-          svg.appendChild(svgEl("circle", {
+          const endGroup = svgEl("g", shouldAnimate ? { opacity: 0 } : {});
+          endGroup.appendChild(svgEl("circle", {
             cx: endX,
             cy: endY,
             r: 4.5,
-            fill: "#164b82",
-            stroke: "#ffffff",
+            fill: "var(--accent)",
+            stroke: "var(--bg)",
             "stroke-width": 1.6
           }));
-          svg.appendChild(svgEl("text", {
+          endGroup.appendChild(svgEl("text", {
             x: endX + 8,
             y: endY + 4,
             "text-anchor": "start",
-            fill: "#164b82",
+            fill: "var(--accent)",
             "font-weight": 600,
             "font-size": isMobile ? 11.5 : 13
           }, fmtPct(CURRENT_PROGRESS)));
+          svg.appendChild(endGroup);
+          revealItems.push({ el: endGroup, x: endX, shift: false });
         }
 
         // Direct plot callouts in zoom mode
@@ -1008,28 +1166,30 @@
             const py = yOf(p.value);
             const above = pos.ly < py;
 
+            const cg = svgEl("g", shouldAnimate ? { opacity: 0 } : {});
+
             // Leader line from dot to label
             const yTarget = above ? pos.ly + (isMobile ? 16 : 18) : pos.ly - 13;
             const xTarget = pos.anchor === "start"
               ? pos.lx + 6
               : (pos.anchor === "end" ? pos.lx - 6 : pos.lx);
 
-            svg.appendChild(svgEl("line", {
+            cg.appendChild(svgEl("line", {
               x1: px,
               y1: py + (above ? -5 : 5),
               x2: xTarget,
               y2: yTarget,
-              stroke: p.kind === "neg" ? "#d79f9a" : "#c5cdd8",
+              stroke: p.kind === "neg" ? "var(--chart-leader-neg)" : "var(--chart-leader)",
               "stroke-width": 1
             }));
 
             const fontSize = isMobile ? 10 : 11.5;
-            const deltaColor = p.kind === "neg" ? "#b83227" : "#1b6b45";
-            const labelColor = p.kind === "neg" ? "#8c271f" : "#242a31";
+            const deltaColor = p.kind === "neg" ? "var(--neg)" : "var(--pos)";
+            const labelColor = p.kind === "neg" ? "var(--neg-label)" : "var(--chart-label)";
             const textLabel = (isMobile && p.mobileLabel) ? p.mobileLabel : p.plotLabel;
 
             // Line 1: concise plain-English milestone name
-            svg.appendChild(svgEl("text", {
+            cg.appendChild(svgEl("text", {
               x: pos.lx,
               y: pos.ly,
               "text-anchor": pos.anchor,
@@ -1039,7 +1199,7 @@
             }, textLabel));
 
             // Line 2: exact +X% or -X% impact
-            svg.appendChild(svgEl("text", {
+            cg.appendChild(svgEl("text", {
               x: pos.lx,
               y: pos.ly + (isMobile ? 13 : 15),
               "text-anchor": pos.anchor,
@@ -1047,6 +1207,9 @@
               "font-size": isMobile ? 9.5 : 11,
               "font-weight": 600
             }, fmtDelta(p.delta)));
+
+            svg.appendChild(cg);
+            revealItems.push({ el: cg, x: px, shift: true, above: above });
           });
 
           // Miniature full 10-year context inset (desktop only, empty top-left quadrant)
@@ -1072,15 +1235,15 @@
               width: iw,
               height: ih,
               rx: 3,
-              fill: "#ffffff",
-              stroke: "#e2e6ec",
+              fill: "var(--bg)",
+              stroke: "var(--inset-border)",
               "stroke-width": 1
             }));
 
             g.appendChild(svgEl("text", {
               x: ix + 9,
               y: iy + 14,
-              fill: "#555e6a",
+              fill: "var(--muted)",
               "font-size": 10,
               "font-weight": 600
             }, "Full 10-year view (0-100%)"));
@@ -1091,7 +1254,7 @@
               x2: ix + iw - ip.r,
               y1: iyOf(0),
               y2: iyOf(0),
-              stroke: "#d4dae2",
+              stroke: "var(--chart-axis)",
               "stroke-width": 1
             }));
             g.appendChild(svgEl("line", {
@@ -1099,7 +1262,7 @@
               x2: ix + ip.l,
               y1: iyOf(0),
               y2: iyOf(100),
-              stroke: "#d4dae2",
+              stroke: "var(--chart-axis)",
               "stroke-width": 1
             }));
 
@@ -1111,8 +1274,8 @@
               y: zTop,
               width: Math.max(8, zRight - (ix + ip.l)),
               height: iyOf(0) - zTop,
-              fill: "rgba(22, 75, 130, 0.11)",
-              stroke: "rgba(22, 75, 130, 0.35)",
+              fill: "var(--inset-box-fill)",
+              stroke: "var(--inset-box-stroke)",
               "stroke-width": 0.8
             }));
 
@@ -1122,7 +1285,7 @@
               y1: iyOf(BASELINE),
               x2: ixOf(END_MS),
               y2: iyOf(100),
-              stroke: "#a6afb9",
+              stroke: "var(--chart-pace)",
               "stroke-width": 1,
               "stroke-dasharray": "2.5 2.5"
             }));
@@ -1134,15 +1297,15 @@
             g.appendChild(svgEl("path", {
               d: miniD,
               fill: "none",
-              stroke: "#164b82",
+              stroke: "var(--accent)",
               "stroke-width": 1.6
             }));
 
             // Mini axis labels
-            g.appendChild(svgEl("text", { x: ix + ip.l - 4, y: iyOf(100) + 3, "text-anchor": "end", fill: "#8e96a0", "font-size": 8.5 }, "100"));
-            g.appendChild(svgEl("text", { x: ix + ip.l - 4, y: iyOf(0) + 3, "text-anchor": "end", fill: "#8e96a0", "font-size": 8.5 }, "0"));
-            g.appendChild(svgEl("text", { x: ix + ip.l, y: iy + ih - 5, "text-anchor": "start", fill: "#8e96a0", "font-size": 8.5 }, "2025"));
-            g.appendChild(svgEl("text", { x: ix + iw - ip.r, y: iy + ih - 5, "text-anchor": "end", fill: "#8e96a0", "font-size": 8.5 }, "2035"));
+            g.appendChild(svgEl("text", { x: ix + ip.l - 4, y: iyOf(100) + 3, "text-anchor": "end", fill: "var(--faint)", "font-size": 8.5 }, "100"));
+            g.appendChild(svgEl("text", { x: ix + ip.l - 4, y: iyOf(0) + 3, "text-anchor": "end", fill: "var(--faint)", "font-size": 8.5 }, "0"));
+            g.appendChild(svgEl("text", { x: ix + ip.l, y: iy + ih - 5, "text-anchor": "start", fill: "var(--faint)", "font-size": 8.5 }, "2025"));
+            g.appendChild(svgEl("text", { x: ix + iw - ip.r, y: iy + ih - 5, "text-anchor": "end", fill: "var(--faint)", "font-size": 8.5 }, "2035"));
 
             // Note inside open mini-plot
             const insetLeft = Math.round((100 - CURRENT_PROGRESS) * 10) / 10;
@@ -1150,7 +1313,7 @@
               x: ix + ip.l + ipw * 0.62,
               y: iyOf(28),
               "text-anchor": "middle",
-              fill: "#646c76",
+              fill: "var(--muted)",
               "font-size": 9
             }, fmtPct(insetLeft) + " left"));
 
@@ -1172,36 +1335,37 @@
           const cy = yOf(p.value);
           const isSelected = p.index === activeIndex;
           const fill = p.kind === "neg"
-            ? "#b83227"
-            : (p.kind === "base" ? "#646c76" : "#164b82");
+            ? "var(--neg)"
+            : (p.kind === "base" ? "var(--muted)" : "var(--accent)");
 
-          const g = svgEl("g", {
+          const g = svgEl("g", Object.assign({
             class: "dot-hit",
             tabindex: "0",
             role: "button",
             "aria-label": p.shortDate + ", " + p.title + " (" + fmtDelta(p.delta) + ")"
+          }, shouldAnimate ? { opacity: 0 } : {}));
+
+          const ring = svgEl("circle", {
+            cx: cx,
+            cy: cy,
+            r: 7.5,
+            fill: "none",
+            stroke: fill,
+            "stroke-width": 1.3,
+            opacity: 0.35
           });
+          if (!(isSelected && mode === "zoom")) ring.style.display = "none";
+          g.appendChild(ring);
 
-          if (isSelected && mode === "zoom") {
-            g.appendChild(svgEl("circle", {
-              cx: cx,
-              cy: cy,
-              r: 7.5,
-              fill: "none",
-              stroke: fill,
-              "stroke-width": 1.3,
-              opacity: 0.35
-            }));
-          }
-
-          g.appendChild(svgEl("circle", {
+          const dot = svgEl("circle", {
             cx: cx,
             cy: cy,
             r: mode === "zoom" ? (isSelected ? 4.4 : 3.4) : 2.3,
             fill: fill,
-            stroke: "#ffffff",
+            stroke: "var(--bg)",
             "stroke-width": mode === "zoom" ? 1.4 : 0.8
-          }));
+          });
+          g.appendChild(dot);
 
           // Generous invisible hit area for touch/mouse
           g.appendChild(svgEl("circle", {
@@ -1211,11 +1375,14 @@
             fill: "transparent"
           }));
 
+          dotHandles.push({ index: p.index, ring: ring, dot: dot });
+          revealItems.push({ el: g, x: cx, shift: false });
+
           const select = () => {
             if (activeIndex !== p.index) {
               activeIndex = p.index;
               renderDetail(activeIndex);
-              renderChart();
+              updateSelection();
             }
           };
           g.addEventListener("mouseenter", select);
@@ -1226,27 +1393,128 @@
 
         wrap.innerHTML = "";
         wrap.appendChild(svg);
+
+        // Smooth left-to-right draw-in synchronized across line, area, dots, and callouts
+        if (shouldAnimate) {
+          const xStart = curvePts[0].x;
+          const xEnd = curvePts[curvePts.length - 1].x;
+          const xSpan = Math.max(1, xEnd - xStart);
+          const sweepDur = mode === "zoom" ? 1150 : 750;
+          const fadeDur = 240;
+          const totalDur = sweepDur + fadeDur + 60;
+          const t0 = performance.now();
+
+          const easeOut = (t) => 1 - Math.pow(1 - t, 1.85);
+
+          function step(now) {
+            const elapsed = now - t0;
+            const raw = Math.min(1, Math.max(0, elapsed / sweepDur));
+            const eased = easeOut(raw);
+            const xCurr = xStart + eased * xSpan;
+            const lenNow = arcAtX(xCurr);
+
+            lineEl.setAttribute("stroke-dashoffset", Math.max(0, totalLen - lenNow).toFixed(2));
+            clipRect.setAttribute("width", Math.max(0, xCurr - pad.l).toFixed(1));
+
+            for (let i = 0; i < revealItems.length; i++) {
+              const item = revealItems[i];
+              const itemFrac = Math.min(1, Math.max(0, (item.x - xStart) / xSpan));
+              const triggerMs = sweepDur * (1 - Math.pow(1 - itemFrac, 1 / 1.85));
+              const local = Math.min(1, Math.max(0, (elapsed - triggerMs) / fadeDur));
+              const alpha = 1 - Math.pow(1 - local, 2);
+              item.el.setAttribute("opacity", alpha.toFixed(3));
+              if (item.shift) {
+                const dy = (1 - alpha) * (item.above ? 4 : -4);
+                item.el.setAttribute("transform", "translate(0," + dy.toFixed(2) + ")");
+              }
+            }
+
+            if (elapsed < totalDur) {
+              animRaf = requestAnimationFrame(step);
+            } else {
+              animRaf = null;
+              lineEl.removeAttribute("stroke-dasharray");
+              lineEl.removeAttribute("stroke-dashoffset");
+              clipRect.setAttribute("width", String(pw));
+              revealItems.forEach((item) => {
+                item.el.setAttribute("opacity", "1");
+                if (item.shift) item.el.removeAttribute("transform");
+              });
+            }
+          }
+
+          animRaf = requestAnimationFrame(step);
+        }
       }
 
       function setMode(next) {
+        if (mode === next) return;
         mode = next;
         document.getElementById("btnZoom").setAttribute("aria-pressed", String(mode === "zoom"));
         document.getElementById("btnDecade").setAttribute("aria-pressed", String(mode === "decade"));
-        renderChart();
+        renderChart({ animate: true });
       }
 
       document.getElementById("btnZoom").addEventListener("click", () => setMode("zoom"));
       document.getElementById("btnDecade").addEventListener("click", () => setMode("decade"));
 
+      // Theme toggle (follows system prefers-color-scheme unless toggled manually)
+      const themeBtn = document.getElementById("themeBtn");
+      function syncThemeBtn() {
+        const isDark = document.documentElement.dataset.theme === "dark";
+        themeBtn.textContent = isDark ? "Light" : "Dark";
+        themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncThemeBtn();
+      });
+      if (window.matchMedia) {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const onSysTheme = (e) => {
+          try { if (localStorage.getItem("theme")) return; } catch (err) {}
+          document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+          syncThemeBtn();
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onSysTheme);
+      }
+
       updateStats();
       renderSourceList();
       renderDetail(activeIndex);
-      renderChart();
+
+      // Draw the chart as soon as it comes into view
+      const chartWrapEl = document.getElementById("chartWrap");
+      if ("IntersectionObserver" in window && !prefersReducedMotion()) {
+        // Render frame 0 silently so layout height is reserved with zero shift
+        renderChart({ animate: true });
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = null;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting && !hasRevealed) {
+              hasRevealed = true;
+              obs.disconnect();
+              renderChart({ animate: true });
+              break;
+            }
+          }
+        }, { threshold: 0.2 });
+        obs.observe(chartWrapEl);
+      } else {
+        hasRevealed = true;
+        renderChart({ animate: false });
+      }
 
       let resizeTimer = null;
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(renderChart, 120);
+        resizeTimer = setTimeout(() => renderChart({ animate: false }), 120);
       });
     })();
   </script>
