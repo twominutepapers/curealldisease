@@ -572,7 +572,7 @@
     </section>
 
     <footer>
-      <p>Just a fun, speculative estimate. But at least it's not selling you a subscription or showing you ads, ha! Checkmate, internet bloat! Updated every sometimes. December 20, 2026.</p>
+      <p>Just a fun, speculative estimate. But at least it's not selling you a subscription or showing you ads, ha. Checkmate, internet bloat! Updated every sometimes. December 20, 2026.</p>
       <div class="views">
         <img src="https://visitor-badge.laobi.icu/badge?page_id=curealldisease.com" alt="Page views">
       </div>
@@ -756,7 +756,9 @@
           title: "AlphaGenome 2 maps DNA cell-by-cell",
           note: "Trained on 107M+ single-cell profiles across 68 tissues to predict mutation effects inside specific cell types.",
           sourceLabel: "DeepMind",
-          url: "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
+          url: "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+          extraLabel: "Two Minute Papers",
+          extraUrl: "https://www.youtube.com/watch?v=Cy7Wz6Z4TWU"
         }
       ];
 
@@ -824,11 +826,14 @@
         POINTS.forEach((p) => {
           if (p.kind === "base") return;
           const li = document.createElement("li");
+          const extraLink = p.extraUrl
+            ? ' \u00b7 <a class="ml-src" style="margin-left:0" href="' + p.extraUrl + '" target="_blank" rel="noopener noreferrer">' + p.extraLabel + '</a>'
+            : '';
           li.innerHTML =
             '<span class="ml-date">' + p.shortDate + '</span>' +
             '<span class="ml-delta ' + p.kind + '">' + fmtDelta(p.delta) + '</span>' +
             '<span class="ml-desc"><strong>' + p.title + '.</strong> ' + p.note +
-            '<a class="ml-src" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + p.sourceLabel + '</a></span>';
+            '<a class="ml-src" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + p.sourceLabel + '</a>' + extraLink + '</span>';
           frag.appendChild(li);
         });
         ul.appendChild(frag);
@@ -859,6 +864,9 @@
           ? '<span class="detail-delta base">5% baseline</span>'
           : '<span class="detail-delta ' + p.kind + '">' + fmtDelta(p.delta) + '</span>';
 
+        const extraHtml = p.extraUrl
+          ? ' \u00b7 <a href="' + p.extraUrl + '" target="_blank" rel="noopener noreferrer">' + p.extraLabel + '</a>'
+          : '';
         bar.innerHTML =
           '<div class="detail-meta">' +
             '<span class="detail-date">' + p.shortDate + '</span>' +
@@ -866,6 +874,7 @@
             '<span class="detail-title">' + p.title + '</span> - ' +
             p.note + ' ' +
             '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + p.sourceLabel + '</a>' +
+            extraHtml +
           '</div>' +
           '<span class="detail-hint">Hover or tap any dot on the chart to inspect that milestone.</span>';
       }
