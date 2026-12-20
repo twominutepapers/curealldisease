@@ -1,183 +1,3796 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Ten-Year Mission to Cure All Disease</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-gradient-start: #e0f7fa;
-            --bg-gradient-end: #f8f9fa;
-            --card-bg: rgba(255, 255, 255, 0.8);
-            --text-color: #212529;
-            --text-secondary: #5c677d;
-            --accent-color: #0077b6;
-            --quote-border: #90e0ef;
-            --progress-bar-bg: #dee2e6;
-            --progress-bar-fill: linear-gradient(90deg, #48cae4 0%, #0096c7 100%);
-            --green: #2a9d8f;
-            --red: #e63946;
-            --shadow-color: rgba(0, 91, 115, 0.1);
-        }
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-        html{scroll-behavior:smooth;}
-        body{font-family:'Inter',sans-serif;background-image:linear-gradient(135deg,var(--bg-gradient-start),var(--bg-gradient-end));color:var(--text-color);line-height:1.6;padding:2rem 1rem;}
-        .container{max-width:1100px;margin:0 auto;padding:0 1rem;}
-        .quote-wrapper{margin:2rem auto 3rem;}
-        blockquote{font-size:1.5rem;font-style:italic;font-weight:300;color:var(--text-secondary);border-left:5px solid var(--quote-border);padding:1rem 2rem;margin:0;position:relative;}
-        blockquote::before{content:'“';font-size:5rem;color:var(--quote-border);position:absolute;left:-10px;top:-20px;opacity:.8;line-height:1;}
-        cite{display:block;text-align:right;margin-top:1rem;font-size:1rem;font-style:normal;font-weight:500;}
-        cite a{color:var(--accent-color);text-decoration:none;transition:color .3s ease;}
-        cite a:hover{color:var(--text-color);text-decoration:underline;}
-        .snapshot-box{background:var(--card-bg);backdrop-filter:blur(10px);border-radius:20px;box-shadow:0 10px 30px var(--shadow-color);padding:2.5rem;margin:3rem auto;max-width:600px;text-align:center;border:1px solid rgba(255,255,255,.5);}
-        .snapshot-box h2{font-size:2.5rem;font-weight:900;margin-bottom:1.5rem;background:-webkit-linear-gradient(45deg,#023e8a,#0096c7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-        .snapshot-box p{font-size:1.75rem;font-weight:500;margin:.75rem 0;}
-        .snapshot-box .label{font-weight:300;}
-        .snapshot-box .red{color:var(--red);font-weight:700;}
-        .snapshot-box .green{color:var(--green);font-weight:700;}
-        .progress-section{margin:4rem auto;text-align:center;}
-        .progress-bar-container{position:relative;width:100%;margin-top:1rem;}
-        .progress-bar{width:100%;height:25px;background-color:var(--progress-bar-bg);border-radius:50px;box-shadow:inset 0 2px 4px rgba(0,0,0,.1);overflow:hidden;}
-        .progress-fill{width:2.1%;height:100%;background-image:var(--progress-bar-fill);border-radius:50px;transition:width 1.5s ease-in-out;animation:fillAnimation 1.5s cubic-bezier(.25,.46,.45,.94) forwards;}
-        @keyframes fillAnimation{from{width:0;}to{width:2.1%;}}
-        .progress-labels{display:flex;justify-content:space-between;margin-top:.75rem;font-size:.9rem;color:var(--text-secondary);font-weight:500;padding:0 5px;}
-        .today-marker{position:absolute;left:2.1%;bottom:-25px;transform:translateX(-50%);font-size:.9rem;font-weight:700;color:var(--accent-color);}
-        .today-marker::before{content:'▼';display:block;text-align:center;font-size:1rem;}
-        .assessment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;margin-top:3rem;}
-        .assessment-card{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);border-radius:15px;padding:1.5rem 2rem;box-shadow:0 8px 25px var(--shadow-color);transition:transform .3s ease,box-shadow .3s ease;}
-        .assessment-card:hover{transform:translateY(-8px);box-shadow:0 12px 35px rgba(0,91,115,.15);}
-        .card-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
-        .card-header .emoji{font-size:2rem;}
-        .card-header h3{font-size:1.25rem;font-weight:700;}
-        .card-description{font-weight:300;color:var(--text-secondary);margin-bottom:1rem;}
-        .source-info{font-size:.85rem;font-style:italic;color:#6c757d;}
-        .credibility-score{font-weight:700;color:var(--accent-color);}
-        .sources-section{margin:6rem auto 3rem;padding-top:2rem;border-top:1px solid var(--quote-border);}
-        .sources-section h2{text-align:center;font-size:1.75rem;margin-bottom:2rem;color:var(--text-secondary);}
-        .sources-list{list-style:none;padding:0;max-width:800px;margin:0 auto;}
-        .sources-list li{background:rgba(255,255,255,.6);padding:1rem 1.5rem;border-radius:10px;margin-bottom:1rem;transition:background .3s ease;}
-        .sources-list li:hover{background:#fff;}
-        .sources-list a{color:var(--accent-color);text-decoration:none;font-weight:500;display:block;}
-        .sources-list a:hover{text-decoration:underline;}
-        .sources-list a span{font-size:.8rem;color:var(--text-secondary);font-weight:400;display:block;margin-top:.25rem;}
-        footer{text-align:center;margin-top:4rem;font-size:.9rem;color:var(--text-secondary);}
-        @media (min-width:768px){.assessment-grid{grid-template-columns:repeat(2,1fr);}}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ten-Year Mission to Cure All Disease</title>
+  <meta name="description" content="Tracking verified AI and biomedical progress - breakthroughs, clinical setbacks, and the trial bottleneck - across the ten-year window from April 2025 to April 2035.">
+  <meta property="og:title" content="The Ten-Year Mission to Cure All Disease">
+  <meta property="og:description" content="An interactive, speculative AI-maintained observatory tracking progress toward curing disease from April 2025 to April 2035.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://curealldisease.com/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A6C67'/%3E%3Cpath d='M6 23 L12 19 L16 20.5 L21 12.5 L26 9' fill='none' stroke='%23F9F7F2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='9' r='2.5' fill='%23F9F7F2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F9F7F2;
+      --paper-deep: #F1EDE4;
+      --surface: #FFFFFF;
+      --surface-soft: #FCFBF8;
+      --ink: #101820;
+      --ink-2: #3F4B58;
+      --muted: #647180;
+      --line: #E2DDD2;
+      --line-strong: #CEC7B8;
+
+      --teal: #0A6C67;
+      --teal-bright: #0E8A83;
+      --teal-soft: rgba(10, 108, 103, 0.10);
+      --teal-tint: #EAF4F3;
+
+      --coral: #C2412D;
+      --coral-soft: rgba(194, 65, 45, 0.10);
+      --coral-tint: #FBEFEC;
+
+      --ochre: #A96008;
+      --ochre-soft: rgba(169, 96, 8, 0.11);
+
+      --cobalt: #1D5B8C;
+      --cobalt-soft: rgba(29, 91, 140, 0.10);
+
+      --emerald: #267347;
+      --crimson: #9E2F4B;
+      --plum: #5E4A8A;
+
+      --shadow-sm: 0 1px 2px rgba(16, 24, 32, 0.04), 0 6px 18px rgba(16, 24, 32, 0.035);
+      --shadow-md: 0 2px 6px rgba(16, 24, 32, 0.05), 0 18px 40px rgba(16, 24, 32, 0.065);
+      --shadow-tip: 0 8px 28px rgba(16, 24, 32, 0.14), 0 2px 6px rgba(16, 24, 32, 0.06);
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 15.5px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2rem);
+    }
+
+    /* Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.015em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      display: block;
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav a {
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.38rem 0.7rem;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav a:hover {
+      background: var(--paper-deep);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: clamp(1.75rem, 3.4vw, 2.85rem) 0 clamp(1.4rem, 2.6vw, 2.1rem);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(16, 24, 32, 0.075) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.86fr);
+      gap: clamp(1.5rem, 3.8vw, 3.25rem);
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.45rem, 4.9vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 1.2rem;
+      font-optical-sizing: auto;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.3vw, 1.1rem);
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 58ch;
+      margin: 0 0 1.65rem;
+    }
+
+    .hero-quote {
+      margin: 0;
+      padding: 0.9rem 0 0.9rem 1.25rem;
+      border-left: 2.5px solid var(--teal);
+      max-width: 58ch;
+    }
+
+    .hero-quote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.08rem, 1.45vw, 1.22rem);
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 0 0 0.55rem;
+    }
+
+    .hero-quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .hero-quote cite strong {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .hero-quote cite a {
+      color: var(--teal);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Index Plate */
+    .index-plate {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem 1.65rem 1.3rem;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .index-plate::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--cobalt) 65%, var(--emerald) 100%);
+    }
+
+    .plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .plate-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .audit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--teal);
+      background: var(--teal-tint);
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .audit-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+    }
+
+    .score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .score-big {
+      font-family: var(--font-serif);
+      font-size: clamp(3.6rem, 6vw, 4.7rem);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-denom {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .delta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--teal-tint);
+      color: var(--teal);
+    }
+
+    .plate-metrics {
+      border-top: 1px solid var(--line);
+      padding-top: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pm-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .pm-name {
+      color: var(--ink-2);
+    }
+
+    .pm-sub {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .pm-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .pm-val.pos { color: var(--teal); }
+    .pm-val.warn { color: var(--ochre); }
+    .pm-val.neg { color: var(--coral); }
+
+    .plate-bar-wrap {
+      margin-top: 0.95rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .plate-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      overflow: visible;
+    }
+
+    .mini-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-tick {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--ochre);
+    }
+
+    .plate-footnote {
+      margin: 0.9rem 0 0;
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Live Ten-Year Clock */
+    .clock-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.3rem 1.05rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: clamp(1.35rem, 2.8vw, 2.1rem);
+    }
+
+    .clock-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .clock-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .clock-stat {
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+
+    .clock-stat strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .clock-track-wrap {
+      position: relative;
+      padding-bottom: 1.35rem;
+    }
+
+    .clock-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .clock-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
+      border-radius: 999px;
+      width: 0;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .clock-needle {
+      position: absolute;
+      top: -3px;
+      width: 3px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--ink);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .clock-ticks {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 14px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .clock-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .clock-tick.start { transform: translateX(0); left: 0; font-weight: 600; color: var(--ink-2); }
+    .clock-tick.end { transform: translateX(-100%); left: 100%; font-weight: 600; color: var(--ink-2); }
+
+    /* Sections */
+    .section {
+      padding: clamp(1.5rem, 3.2vw, 2.5rem) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0.4rem 0 0;
+      color: var(--ink-2);
+      font-size: 0.93rem;
+      max-width: 64ch;
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem 1.5rem;
+      padding: 1.25rem 1.6rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chart-title-group {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .chart-title-group h2 {
+      font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+    }
+
+    .chart-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      max-width: 100%;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(16, 24, 32, 0.1);
+    }
+
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      padding: 0.78rem 1.6rem;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .toggle-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .toggle-chip[aria-pressed="true"] {
+      border-color: rgba(16, 24, 32, 0.28);
+      color: var(--ink);
+      background: var(--paper-deep);
+    }
+
+    .swatch {
+      width: 14px;
+      height: 0;
+      border-top-width: 2.2px;
+      display: inline-block;
+      flex: 0 0 14px;
+    }
+
+    .swatch.linear { border-top-style: dashed; border-top-color: var(--ochre); }
+    .swatch.scurve { border-top-style: dotted; border-top-color: var(--cobalt); }
+    .swatch.trend { border-top-style: dashed; border-top-color: #5C6B7A; }
+    .swatch.pillars {
+      height: 6px;
+      border: 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cobalt), var(--teal), var(--emerald), var(--crimson));
+    }
+    .swatch.v1 {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border: 1.8px solid #6B7785;
+      transform: rotate(45deg);
+      background: #fff;
+    }
+
+    .scale-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      padding: 0.28rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .scale-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .scale-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+      border-color: var(--line);
+      color: var(--muted);
+    }
+
+    .pillar-legend {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      padding: 0.55rem 1.6rem;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+      font-size: 0.74rem;
+      color: var(--ink-2);
+    }
+
+    .pillar-legend.visible {
+      display: flex;
+    }
+
+    .pl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+    }
+
+    .pl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .chart-stage {
+      position: relative;
+      padding: 0.9rem 1rem 0.4rem;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .chart-svg:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 15;
+      pointer-events: none;
+      width: 326px;
+      max-width: calc(100% - 24px);
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 0.88rem 1rem;
+      box-shadow: var(--shadow-tip);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 0.32rem;
+    }
+
+    .tt-delta {
+      font-weight: 600;
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .tt-delta.pos { background: var(--teal-tint); color: var(--teal); }
+    .tt-delta.neg { background: var(--coral-tint); color: var(--coral); }
+    .tt-delta.flat { background: var(--paper-deep); color: var(--ink-2); }
+
+    .tt-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.3;
+      color: var(--ink);
+      margin: 0 0 0.35rem;
+    }
+
+    .tt-summary {
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--ink-2);
+      margin: 0 0 0.5rem;
+    }
+
+    .tt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.42rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .tt-score {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Active Checkpoint Inspector Bar */
+    .inspector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 1.6rem;
+      background: var(--paper-deep);
+      border-top: 1px solid var(--line);
+    }
+
+    .insp-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      min-width: 0;
+      flex: 1 1 380px;
+    }
+
+    .insp-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .insp-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .insp-score {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .insp-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .insp-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.34rem 0.68rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .insp-btn:hover:not(:disabled) {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .insp-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .insp-btn.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .insp-btn.primary:hover {
+      background: var(--teal-bright);
+      color: #fff;
+    }
+
+    .insp-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .chart-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.72rem 1.6rem;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .legend-inline {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .leg-dot-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Disclaimer Banner */
+    .disclaimer-bar {
+      margin: 1.5rem 0 0;
+      padding: 0.78rem 1.15rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--ochre);
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      color: var(--ink-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+    }
+
+    .disclaimer-bar strong {
+      color: var(--ink);
+    }
+
+    /* Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .pillar-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+
+    .pillar-card.bottleneck {
+      border-color: rgba(158, 47, 75, 0.35);
+      background: linear-gradient(180deg, rgba(158, 47, 75, 0.028) 0%, var(--surface) 45%);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-id {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .pillar-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 30px;
+    }
+
+    .pillar-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .pillar-card h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .weight-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 0.16rem 0.46rem;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bottleneck-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: rgba(158, 47, 75, 0.10);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      margin-top: 0.2rem;
+    }
+
+    .pillar-num-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-score {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 600;
+      line-height: 0.95;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar-score span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pillar-delta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .sparkline {
+      width: 108px;
+      height: 36px;
+      flex: 0 0 108px;
+      overflow: visible;
+    }
+
+    .pillar-bar {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 999px;
+    }
+
+    .pillar-bar-base {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      background: var(--ink-2);
+      border-radius: 1px;
+      opacity: 0.65;
+    }
+
+    .pillar-note {
+      margin: 0 0 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .pillar-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .pillar-link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--teal);
+      cursor: pointer;
+    }
+
+    .pillar-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Reality Check Split */
+    .balance-band {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .balance-col {
+      padding: 1.55rem 1.75rem;
+    }
+
+    .balance-col + .balance-col {
+      border-left: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .balance-col h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.9rem;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .balance-col.up h3 { color: var(--teal); }
+    .balance-col.down h3 { color: var(--coral); }
+
+    .balance-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .balance-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .balance-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .balance-col.up li::before { background: var(--teal); }
+    .balance-col.down li::before { background: var(--coral); }
+
+    .balance-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Ledger Controls & Cards */
+    .filter-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.15rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .filter-pill[aria-pressed="true"] .fp-dot {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+    }
+
+    .fp-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sort-select {
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.34rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .ledger-status {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 84px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .event-card.setback {
+      border-left: 3.5px solid var(--coral);
+    }
+
+    .event-card.baseline {
+      border-left: 3.5px solid var(--ink-2);
+      background: var(--surface-soft);
+    }
+
+    .event-card.landmark {
+      border-left: 3.5px solid var(--teal);
+    }
+
+    .event-card.flash {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(10, 108, 103, 0.22), var(--shadow-md);
+    }
+
+    .ev-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .ev-meta-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ev-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .ev-pillar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--paper-deep);
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+    }
+
+    .ev-tier {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 0.08rem 0.42rem;
+      border-radius: 4px;
+    }
+
+    .ev-delta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ev-delta.pos { background: var(--teal-tint); color: var(--teal); }
+    .ev-delta.neg { background: var(--coral-tint); color: var(--coral); }
+    .ev-delta.flat { background: var(--paper-deep); color: var(--ink-2); }
+
+    .event-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.03rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .ev-body {
+      margin: 0 0 0.9rem;
+      font-size: 0.855rem;
+      line-height: 1.54;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .ev-caveat {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .ev-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    .ev-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .p-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: var(--paper-deep);
+      color: var(--ink-2);
+    }
+
+    .cred-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .ev-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .plot-jump {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .plot-jump:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .src-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      color: var(--muted);
+    }
+
+    /* Methodology & Editions */
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.25rem;
+    }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .method-card h3 {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .method-card p {
+      margin: 0 0 0.8rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 0.78rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .weights-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .weights-table th,
+    .weights-table td {
+      text-align: left;
+      padding: 0.42rem 0.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .weights-table th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .weights-table td.num,
+    .weights-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edition-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.6rem;
+    }
+
+    .edition-item {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .edition-item.current {
+      border-color: rgba(10, 108, 103, 0.35);
+      background: rgba(10, 108, 103, 0.04);
+    }
+
+    .ed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .ed-ver {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ed-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.1rem 0.42rem;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .edition-item p {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+
+    /* Primary Sources Index */
+    .sources-details {
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sources-details summary {
+      padding: 1rem 1.35rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .sources-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sources-details summary .sum-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .sources-ol {
+      margin: 0;
+      padding: 0.25rem 1.35rem 1.25rem 2.4rem;
+      border-top: 1px solid var(--line);
+      columns: 2;
+      column-gap: 2.2rem;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .sources-ol li {
+      break-inside: avoid;
+      margin: 0.45rem 0;
+      padding-left: 0.15rem;
+    }
+
+    .sources-ol a {
+      font-weight: 600;
+    }
+
+    .sources-ol .src-meta {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+      padding: 2rem 0 2.75rem;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer p {
+      margin: 0.35rem auto;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .footer-disclaimer {
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .visitor-counter {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0.65;
+      transition: opacity 0.2s ease;
+    }
+
+    .visitor-counter:hover {
+      opacity: 1;
+    }
+
+    .visitor-counter img {
+      display: block;
+      height: 20px;
+      width: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .index-plate {
+        max-width: 540px;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+      .balance-band {
+        grid-template-columns: 1fr;
+      }
+      .balance-col + .balance-col {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .edition-pill {
+        display: none;
+      }
+      .nav a {
+        font-size: 0.78rem;
+        padding: 0.32rem 0.48rem;
+      }
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .sources-ol {
+        columns: 1;
+      }
+      .chart-header,
+      .chart-toolbar,
+      .inspector-bar,
+      .chart-caption,
+      .pillar-legend {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .chart-stage {
+        padding: 0.6rem 0.35rem 0.25rem;
+      }
+      .clock-tick.hide-sm {
+        display: none;
+      }
+      .chart-tooltip {
+        display: none;
+      }
+      .seg-control {
+        width: 100%;
+      }
+      .seg-btn {
+        flex: 1 1 0;
+        text-align: center;
+        font-size: 0.74rem;
+        padding: 0.4rem 0.5rem;
+        white-space: normal;
+        line-height: 1.2;
+      }
+      .index-plate {
+        padding: 1.25rem 1.2rem 1.1rem;
+      }
+      .method-card,
+      .balance-col {
+        padding: 1.25rem 1.15rem;
+      }
+      .formula-box {
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .masthead-inner {
+        flex-wrap: wrap;
+        gap: 0.25rem 0.5rem;
+        padding: 0.5rem 0;
+        min-height: 0;
+      }
+      .brand {
+        font-size: 0.88rem;
+      }
+      .nav {
+        width: 100%;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 0.28rem;
+        gap: 0;
+      }
+      .nav a {
+        font-size: 0.77rem;
+        padding: 0.24rem 0.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="#0A6C67"/>
+            <path d="M5.5 20 L10.5 16.5 L14 18 L18.5 11 L22.5 8" fill="none" stroke="#F9F7F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22.5" cy="8" r="2.2" fill="#F9F7F2"/>
+          </svg>
+          <span>curealldisease.com</span>
+        </a>
+        <span class="edition-pill">EDITION 2 · DEC 2026</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#curve">Curve</a>
+        <a href="#pillars">Pillars</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>Ten-year mission tracker · Apr 2025 - Apr 2035</span>
+          <h1>The ten-year mission to cure <em>all disease</em>.</h1>
+          <p class="hero-lead">
+            A living observatory tracking verified AI and biomedical milestones - alongside clinical setbacks and the human-trial bottleneck - from Demis Hassabis's April 2025 challenge toward 2035.
+          </p>
+          <blockquote class="hero-quote">
+            <p>"I think one day maybe we can cure all diseases with the help of AI. Maybe within the next decade or so, I don't see why not."</p>
+            <cite>
+              - <strong>Demis Hassabis</strong>, Nobel Laureate in Chemistry &amp; CEO of Google DeepMind (20 April 2025) ·
+              <a href="https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/" target="_blank" rel="noopener noreferrer">CBS 60 Minutes transcript</a>
+            </cite>
+          </blockquote>
+        </div>
+
+        <aside class="index-plate" aria-label="Current mission index snapshot">
+          <div class="plate-top">
+            <span class="plate-label">Composite Mission Index</span>
+            <span class="audit-tag"><span class="audit-dot"></span>AUDIT 20 DEC 2026</span>
+          </div>
+          <div class="score-row">
+            <span class="score-big" id="heroScore">15.4</span>
+            <span class="score-denom">/ 100</span>
+          </div>
+          <div class="delta-row">
+            <span class="delta-pill" id="heroDelta">+10.4 pts</span>
+            <span id="heroPace">from 5.0 baseline · avg +6.2 / yr</span>
+          </div>
+
+          <div class="plate-metrics">
+            <div class="pm-row">
+              <span class="pm-name">vs. Linear 2035 pace <span class="pm-sub" id="heroLinRef">(20.8)</span></span>
+              <span class="pm-val warn" id="heroLinDiff">-5.4 pts</span>
+            </div>
+            <div class="pm-row">
+              <span class="pm-name">vs. S-curve 2035 pace <span class="pm-sub" id="heroScRef">(10.9)</span></span>
+              <span class="pm-val pos" id="heroScDiff">+4.5 pts</span>
+            </div>
+            <div class="pm-row">
+              <span class="pm-name">Approved fully AI-designed drugs</span>
+              <span class="pm-val neg">0 <span class="pm-sub">(2 in Ph3)</span></span>
+            </div>
+            <div class="pm-row">
+              <span class="pm-name">Logged checkpoints</span>
+              <span class="pm-val" id="heroCounts" style="color:var(--ink);">20 wins · 3 setbacks</span>
+            </div>
+          </div>
+
+          <div class="plate-bar-wrap">
+            <div class="plate-bar-head">
+              <span>0</span>
+              <span>Index vs. linear mark (ochre)</span>
+              <span>100</span>
+            </div>
+            <div class="mini-track" aria-hidden="true">
+              <div class="mini-fill" id="heroBarFill" style="width:15.4%;"></div>
+              <div class="mini-tick" id="heroBarLin" style="left:20.8%;" title="Linear 2035 pace"></div>
+            </div>
+          </div>
+
+          <p class="plate-footnote">Fun, speculative AI-estimated index - not definitive or medical information. Scores are weighted across 6 pillars.</p>
+        </aside>
+      </div>
+    </section>
+
     <div class="container">
-        <div class="quote-wrapper">
-            <blockquote>
-                I think one day maybe we can cure all diseases with the help of AI. Maybe within the next decade or so, I don't see why not.
-                <cite>
-                    — Demis Hassabis, Nobel Laureate in Chemistry &amp; CEO of Google DeepMind (said on 20&nbsp;April&nbsp;2025) <br>
-                    <a href="https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/" target="_blank" rel="noopener noreferrer">CBS 60 Minutes transcript</a>
-                </cite>
-            </blockquote>
+      <!-- Live 10-year clock -->
+      <section class="clock-strip" aria-label="Live ten-year mission clock">
+        <div class="clock-head">
+          <span class="clock-title">Decade clock (live)</span>
+          <span class="clock-stat" id="clockStat">
+            <strong id="clockPct">16.7%</strong> elapsed · <strong id="clockDaysIn">609</strong> days in · <strong id="clockDaysLeft">3,043</strong> days remaining
+          </span>
         </div>
-        <div class="snapshot-box">
-            <h2>Progress Snapshot</h2>
-            <p><span class="label">📅 On&nbsp;20&nbsp;Apr&nbsp;2025:</span> <span class="red">5</span>/100</p>
-            <p><span class="label">📍 Today:</span> <span class="green">12</span>/100</p>
-            <p><span class="label">📈 Progress:</span> <span class="green">+7%</span></p>
+        <div class="clock-track-wrap">
+          <div class="clock-track">
+            <div class="clock-fill" id="clockFill"></div>
+          </div>
+          <div class="clock-needle" id="clockNeedle" style="left:16.7%;"></div>
+          <div class="clock-ticks" aria-hidden="true">
+            <span class="clock-tick start">Apr 2025</span>
+            <span class="clock-tick hide-sm" style="left:10%;">2026</span>
+            <span class="clock-tick" style="left:20%;">2027</span>
+            <span class="clock-tick hide-sm" style="left:30%;">2028</span>
+            <span class="clock-tick" style="left:40%;">2029</span>
+            <span class="clock-tick hide-sm" style="left:50%;">2030</span>
+            <span class="clock-tick" style="left:60%;">2031</span>
+            <span class="clock-tick hide-sm" style="left:70%;">2032</span>
+            <span class="clock-tick" style="left:80%;">2033</span>
+            <span class="clock-tick hide-sm" style="left:90%;">2034</span>
+            <span class="clock-tick end">Apr 2035</span>
+          </div>
         </div>
+      </section>
 
-        <div class="progress-section">
-            <h2>The Ten Year Journey</h2>
-            <div class="progress-bar-container">
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
-                <div class="today-marker">Today&nbsp;(2%)</div>
-                <div class="progress-labels">
-                    <span>Apr&nbsp;2025</span>
-                    <span>Apr&nbsp;2035</span>
-                </div>
+      <!-- Main Progress Curve -->
+      <section id="curve" class="section" style="padding-top:0;">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h2>Progress over time</h2>
+              <p class="chart-subtitle" id="chartSubtitle">Composite 0-100 index across 24 dated checkpoints (Apr 2025 - Dec 2026). Hover or click to inspect.</p>
             </div>
-        </div>
+            <div class="seg-control" role="group" aria-label="Chart time range">
+              <button type="button" class="seg-btn" id="btnRangeZoom" aria-pressed="true">To date (2025-2026)</button>
+              <button type="button" class="seg-btn" id="btnRangeDecade" aria-pressed="false">Full decade (2025-2035)</button>
+            </div>
+          </div>
 
-	<div style="background-color: #fff; border-top: 3px solid var(--primary-accent); border-	bottom: 3px solid var(--primary-accent); color: #343a40; padding: 1rem 1.5rem; margin: 		2rem auto; max-width: 900px; text-align: center;">
-	Fun, speculative content created by AI - not definitive information.</div>
-        <h2 style="margin-top:4rem;text-align:center;font-weight:800;">🌟 Recent Wins</h2>
+          <div class="chart-toolbar">
+            <div class="chip-group" role="group" aria-label="Reference curves">
+              <button type="button" class="toggle-chip" id="togLinear" aria-pressed="true"><span class="swatch linear"></span>Linear 2035 pace</button>
+              <button type="button" class="toggle-chip" id="togScurve" aria-pressed="true"><span class="swatch scurve"></span>S-curve 2035 pace</button>
+              <button type="button" class="toggle-chip" id="togTrend" aria-pressed="false"><span class="swatch trend"></span>Current pace trend</button>
+              <button type="button" class="toggle-chip" id="togPillars" aria-pressed="false"><span class="swatch pillars"></span>6 pillar curves</button>
+              <button type="button" class="toggle-chip" id="togV1" aria-pressed="false"><span class="swatch v1"></span>v1 draft (Jul 2025)</button>
+            </div>
+            <button type="button" class="scale-btn" id="btnYScale" title="Toggle between zoomed 0-25 axis and full 0-100 scale">Y-axis: 0-25 (of 100)</button>
+          </div>
 
-        <div class="assessment-grid">
-            <!-- 1 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🩸</span><h3>Cancer Blood Test</h3></div>
-                <p class="card-description">An AI blood test spots 12 common cancers from a few drops of blood. First NHS trial results look promising.</p>
-                <p class="source-info">(21&nbsp;May&nbsp;2025, Source: 2MM AI Roundup, <span class="credibility-score">Credibility: 6/10</span>)</p>
+          <div class="pillar-legend" id="pillarLegend" aria-label="Pillar line colors"></div>
+
+          <div class="chart-stage" id="chartStage">
+            <svg id="progressSvg" class="chart-svg" role="img" tabindex="0" aria-label="Interactive chart showing the Cure All Disease progress index over time from April 2025 to December 2026"></svg>
+            <div class="chart-tooltip" id="chartTooltip" aria-hidden="true"></div>
+          </div>
+
+          <div class="inspector-bar" aria-live="polite">
+            <div class="insp-left">
+              <span class="insp-date" id="inspDate">11 NOV 2026</span>
+              <span class="ev-delta pos" id="inspDelta">+0.80</span>
+              <span class="insp-title" id="inspTitle">AlphaGenome 2 brings single-cell DNA modeling</span>
+              <span class="insp-score" id="inspScore">Index: 15.40 / 100</span>
             </div>
-            <!-- 2 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🏥</span><h3>Safer Hospitals</h3></div>
-                <p class="card-description">AI sensors warn nurses before a patient may fall. Emory Hospital cut falls by about one‑fifth since rollout.</p>
-                <p class="source-info">(21&nbsp;May&nbsp;2025, Source: 2MM AI Roundup, <span class="credibility-score">Credibility: 6/10</span>)</p>
+            <div class="insp-controls">
+              <button type="button" class="insp-btn" id="inspPrev" aria-label="Previous milestone">&larr; Prev</button>
+              <span class="insp-count" id="inspCount">24 / 24</span>
+              <button type="button" class="insp-btn" id="inspNext" aria-label="Next milestone">Next &rarr;</button>
+              <button type="button" class="insp-btn primary" id="inspJump">View source</button>
             </div>
-            <!-- 3 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🧬</span><h3>DNA Liquid Biopsy</h3></div>
-                <p class="card-description">A quick blood test matches cancers to the right drug in days. NHS England is rolling it out nationwide.</p>
-                <p class="source-info">(29&nbsp;May&nbsp;2025, Source: The Guardian, <span class="credibility-score">Credibility: 7/10</span>)</p>
+          </div>
+
+          <div class="chart-caption">
+            <div class="legend-inline">
+              <span class="leg-dot-item"><span class="leg-dot" style="background:var(--teal);"></span>Breakthrough / milestone</span>
+              <span class="leg-dot-item"><span class="leg-dot" style="background:var(--coral);"></span>Setback / reality check</span>
+              <span class="leg-dot-item"><span class="leg-dot" style="background:var(--ink-2);"></span>Baseline anchor</span>
             </div>
-            <!-- 4 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">💉</span><h3>AI Antibody Drug</h3></div>
-                <p class="card-description">GV20‑0251, picked by AI, shrank tumours in early human tests. More patients are joining now.</p>
-                <p class="source-info">(04&nbsp;Jun&nbsp;2025, Source: PR Newswire, <span class="credibility-score">Credibility: 5/10</span>)</p>
-            </div>
-            <!-- 5 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🧠</span><h3>Brain Disease Bot</h3></div>
-                <p class="card-description">An AI assistant beat doctors at spotting rare balance disorders, scoring 91% vs 18%.</p>
-                <p class="source-info">(15&nbsp;May&nbsp;2025, Source: Nature Rev. Neurology, <span class="credibility-score">Credibility: 8/10</span>)</p>
-            </div>
-            <!-- 6 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🤖</span><h3>Therapy Chatbot</h3></div>
-                <p class="card-description">Limbic's chatbot helped people stick with therapy and recover faster at NHS clinics.</p>
-                <p class="source-info">(21&nbsp;May&nbsp;2025, Source: 2MM AI Roundup, <span class="credibility-score">Credibility: 6/10</span>)</p>
-            </div>
-            <!-- 7 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">💰</span><h3>Faster Drug Labs</h3></div>
-                <p class="card-description">Insilico raised $110 M to expand its robot‑AI labs. Two AI‑made cancer drugs enter trials this year.</p>
-                <p class="source-info">(21&nbsp;May&nbsp;2025, Source: 2MM AI Roundup, <span class="credibility-score">Credibility: 5/10</span>)</p>
-            </div>
-            <!-- 8 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">🦿</span><h3>Mind‑Controlled Hand</h3></div>
-                <p class="card-description">Brain‑wave signals drove robot fingers in real time with 80% accuracy in volunteers.</p>
-                <p class="source-info">(01&nbsp;Jul&nbsp;2025, Source: Nature Communications, <span class="credibility-score">Credibility: 7/10</span>)</p>
-            </div>
-            <!-- 9 -->
-            <div class="assessment-card">
-                <div class="card-header"><span class="emoji">💪</span><h3>Smart Exoskeleton</h3></div>
-                <p class="card-description">A deep‑learning exoskeleton reads muscle signals and predicts movement with 97% accuracy.</p>
-                <p class="source-info">(30&nbsp;May&nbsp;2025, Source: Scientific Reports, <span class="credibility-score">Credibility: 7/10</span>)</p>
-            </div>
+            <span id="chartNote">Tip: use Left / Right arrow keys on the chart to step chronologically. Y-axis always starts at 0.</span>
+          </div>
         </div>
 
-        <div class="sources-section">
-            <h2>Sources for Further Reading</h2>
-            <ul class="sources-list">
-                <li><a href="https://www.2minutemedicine.com/2-minute-medicine-ai-roundup-may-2nd-2025/" target="_blank" rel="noopener noreferrer">2 Minute Medicine – AI Roundup (21&nbsp;May&nbsp;2025)<span>Multiple AI health highlights</span></a></li>
-                <li><a href="https://www.theguardian.com/society/2025/may/29/revolutionary-dna-blood-test-to-offer-thousands-in-england-tailored-cancer-care" target="_blank" rel="noopener noreferrer">Guardian – DNA blood test tailors cancer care (29&nbsp;May&nbsp;2025)<span>Cancer liquid biopsy rollout</span></a></li>
-                <li><a href="https://www.prnewswire.com/news-releases/gv20-therapeutics-presents-updated-phase-1-monotherapy-data-on-gv20-0251-at-the-asco-annual-meeting-2025-302463359.html" target="_blank" rel="noopener noreferrer">PR Newswire – GV20‑0251 early trial data (04&nbsp;Jun&nbsp;2025)<span>First AI antibody results</span></a></li>
-                <li><a href="https://www.nature.com/articles/s41582-025-01102-w" target="_blank" rel="noopener noreferrer">Nature Reviews Neurology – AI diagnoses ataxia (15&nbsp;May&nbsp;2025)<span>Virtual assistant beats doctors</span></a></li>
-                <li><a href="https://www.nature.com/articles/s41467-025-61064-x" target="_blank" rel="noopener noreferrer">Nature Communications – EEG BCI robotic hand (01&nbsp;Jul&nbsp;2025)<span>Real‑time finger control</span></a></li>
-                <li><a href="https://www.nature.com/articles/s41598-025-02864-5" target="_blank" rel="noopener noreferrer">Scientific Reports – Deep‑learning exoskeleton (30&nbsp;May&nbsp;2025)<span>Predicting arm motion</span></a></li>
+        <div class="disclaimer-bar">
+          <span><strong>Note:</strong> Fun, speculative content created by AI - not definitive information. Dotted 2035 curves are illustrative pace guides, not forecasts.</span>
+          <a href="#method" style="font-weight:600;white-space:nowrap;">How the index is scored &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Six Pillars -->
+      <section id="pillars" class="section">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Inside the index</span>
+            <h2>Six pillars - and the clinical bottleneck</h2>
+            <p class="section-desc">
+              Curing a disease takes more than a great model or a mouse study. Each pillar runs from 0 to 100 and feeds the composite score by its weight. Vertical ticks mark the April 2025 baseline.
+            </p>
+          </div>
+        </div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </section>
+
+      <!-- Reality Check Split -->
+      <section class="section" aria-label="Summary of momentum and bottlenecks">
+        <div class="balance-band">
+          <div class="balance-col up">
+            <h3>What is genuinely accelerating</h3>
+            <ul class="balance-list">
+              <li><strong>Reading and writing DNA at scale:</strong> AlphaGenome, Evo 2, the 9-billion-variant Atlas, and AlphaGenome 2 shifted genomics from isolated genes to single-cell, megabase-scale prediction.</li>
+              <li><strong>Zero-shot molecular design:</strong> Open and closed models (Boltz-2, Chai-2, BoltzGen, IsoDDE) pushed computational binder and antibody hit rates orders of magnitude higher than legacy screening.</li>
+              <li><strong>Personalized medicine crossing major hurdles:</strong> Baby KJ's custom CRISPR therapy, new FDA N-of-1 draft pathways, and intismeran autogene's Phase 3 melanoma win showed tailored cures can work in humans.</li>
             </ul>
+          </div>
+          <div class="balance-col down">
+            <h3>What still stands in the way</h3>
+            <ul class="balance-list">
+              <li><strong>Zero approved fully AI-designed drugs:</strong> Rentosertib and GB-0895 have reached Phase 3, but final proof of efficacy and safety in large multi-year human trials is still ahead (likely 2027-2029).</li>
+              <li><strong>Human biology remains unforgiving:</strong> Recursion halted two Phase 2 programs in 2025, Isomorphic Labs delayed its first clinical trials from 2025 into late 2026+, and industry-wide attrition stays near 85-90%.</li>
+              <li><strong>Screening and delivery are hard:</strong> The 142,250-person NHS-Galleri trial missed its primary late-stage endpoint in 2026, reminding us that real-world early detection and safe organ-wide delivery still lag lab demos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evidence & Milestones Ledger -->
+      <section id="ledger" class="section">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Verified timeline</span>
+            <h2>Evidence &amp; milestones ledger</h2>
+            <p class="section-desc">
+              Every point plotted on the curve above, linked directly to its primary paper, registry entry, FDA guidance, or official announcement.
+            </p>
+          </div>
         </div>
 
-    </div>
+        <div class="filter-panel">
+          <div style="display:flex;flex-direction:column;gap:0.5rem;flex:1 1 560px;">
+            <div class="filter-row" id="kindFilters" role="group" aria-label="Filter by outcome"></div>
+            <div class="filter-row" id="pillarFilters" role="group" aria-label="Filter by pillar"></div>
+          </div>
+          <label class="sort-wrap">
+            Sort
+            <select id="sortSelect" class="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Chronological</option>
+              <option value="impact">Biggest impact</option>
+              <option value="credibility">Highest credibility</option>
+            </select>
+          </label>
+        </div>
 
-    <footer><p>Powered by a large language model AI.</p></footer>
+        <div class="ledger-status" id="ledgerStatus"></div>
+        <div class="ledger-grid" id="ledgerGrid"></div>
 
-    <div style="text-align: center; opacity: 0.3; margin-top: 50px;">
-      <img src="https://visitor-badge.laobi.icu/badge?page_id=curealldisease.com" alt="view count" />
+        <details class="sources-details" id="sources">
+          <summary>
+            <span>Complete primary source index (24 citations + companion references)</span>
+            <span class="sum-hint">Expand list</span>
+          </summary>
+          <ol class="sources-ol" id="sourcesList"></ol>
+        </details>
+      </section>
+
+      <!-- Methodology & Edition History -->
+      <section id="method" class="section">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Transparency &amp; benchmark</span>
+            <h2>Methodology &amp; edition history</h2>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>How the index works (and what it isn't)</h3>
+            <p>
+              The headline number is not a literal percentage of diseases cured. It is a transparent, weighted readiness score from 0 to 100 that sums six independent pillar tracks, updated whenever a verifiable milestone (or setback) changes the picture:
+            </p>
+            <div class="formula-box">
+              Index(t) = 0.20*Bio + 0.15*Design + 0.15*Cures + 0.15*Diag + 0.25*Trials + 0.10*Scale
+            </div>
+            <table class="weights-table">
+              <thead>
+                <tr>
+                  <th>Pillar</th>
+                  <th class="num">Weight</th>
+                  <th class="num">Apr 2025</th>
+                  <th class="num">Dec 2026</th>
+                  <th class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody id="weightsBody"></tbody>
+            </table>
+            <p>
+              <strong>Credibility rubric:</strong> 10/10 = large peer-reviewed Phase 3 or population RCT; 9/10 = peer-reviewed flagship paper or formal FDA/EMA guidance; 7-8/10 = Phase 2 data, n=1 flagship case, Phase 3 start, or validated preprint; 5-6/10 = early in-vitro preprint or proprietary technical report awaiting peer review.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>Pace guide curves:</strong> The <em>linear</em> curve climbs at a constant +9.5 pts/yr from 5.0 (Apr 2025) to 100 (Apr 2035). The <em>S-curve</em> uses a normalized logistic ramp (k = 6, midpoint 55% through the decade) to illustrate how compounding biology tools could start slowly and accelerate once Phase 3 trials read out. The <em>current trend</em> simply extends the average observed pace (+6.2 pts/yr) straight forward - reaching ~<span id="methodTrend2035">67</span> by Apr 2035 and 100 around ~<span id="methodArrival">2041</span> if progress never speeds up or slows down.
+            </p>
+          </div>
+
+          <div class="method-card">
+            <h3>A two-front experiment</h3>
+            <p>
+              This site tracks both biomedical progress and AI's own progress: the entire single-file page - its research audit, data model, interactive chart, and design - is periodically regenerated by a large language model as models improve.
+            </p>
+            <div class="edition-list">
+              <div class="edition-item current">
+                <div class="ed-head">
+                  <span class="ed-ver">Edition 2 · 20 Dec 2026</span>
+                  <span class="ed-badge">Current</span>
+                </div>
+                <p>
+                  Recalibrated to a 6-pillar weighted model anchored at 5.0 (Apr 2025) and reaching 15.4 (Dec 2026). Added an interactive SVG progress curve with 2035 pace guides, pillar overlays, a live 10-year clock, 3 explicit clinical setbacks, and 24 primary citations verified directly against PubMed/NCBI, FDA, bioRxiv, arXiv, and ClinicalTrials.gov.
+                </p>
+              </div>
+              <div class="edition-item">
+                <div class="ed-head">
+                  <span class="ed-ver">Edition 1 · 5 Jul 2025</span>
+                  <span class="mono" style="font-size:0.68rem;color:var(--muted);">Archive</span>
+                </div>
+                <p>
+                  First LLM prototype: flat static progress bar (hardcoded at 2.1%), uncalibrated 5 to 12/100 jump in 11 weeks (+7 pts), and 9 early press/roundup cards. Toggle <em>"v1 draft (Jul 2025)"</em> on the curve above to see the 12.0 archive mark compared against Edition 2's recalibrated 7.6 (last checkpoint before 5 Jul 2025).
+                </p>
+              </div>
+            </div>
+            <p style="margin-top:0.95rem;margin-bottom:0;">
+              <strong>Full history &amp; single-file source:</strong>
+              <a href="https://github.com/twominutepapers/curealldisease" target="_blank" rel="noopener noreferrer">github.com/twominutepapers/curealldisease</a>
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-disclaimer">Fun, speculative content created by AI - not definitive information.</p>
+      <p>
+        Powered by a large language model AI · Last research audit: 20 December 2026 ·
+        <a href="https://github.com/twominutepapers/curealldisease" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+      </p>
+      <div class="visitor-counter">
+        <img src="https://visitor-badge.laobi.icu/badge?page_id=curealldisease.com" alt="view count">
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MISSION_START = "2025-04-20";
+      const MISSION_END = "2035-04-20";
+      const AUDIT_DATE = "2026-12-20";
+      const MS_DAY = 86400000;
+
+      const PILLARS = [
+        {
+          id: "bio",
+          name: "Biology & Genomes",
+          short: "Biology",
+          weight: 0.20,
+          base: 9,
+          color: "#1D5B8C",
+          bg: "rgba(29, 91, 140, 0.11)",
+          note: "Fastest-moving pillar. Megabase DNA models, single-cell conditioning, and Evo 2 are cracking gene regulation, though full virtual cells remain early.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 5 8 5 8 10s-8 5-8 8"/><path d="M16 3c0 5-8 5-8 10s8 5 8 8"/><path d="M9.5 6.5h5M9.5 17.5h5"/></svg>'
+        },
+        {
+          id: "design",
+          name: "AI Drug Design",
+          short: "Drug Design",
+          weight: 0.15,
+          base: 6,
+          color: "#0A6C67",
+          bg: "rgba(10, 108, 103, 0.11)",
+          note: "Open and proprietary models now generate antibodies, binders, and affinity estimates orders of magnitude faster than legacy screening.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5 12 3"/><circle cx="12" cy="12" r="2.6"/></svg>'
+        },
+        {
+          id: "cures",
+          name: "Genetic & Targeted Cures",
+          short: "Cures",
+          weight: 0.15,
+          base: 4,
+          color: "#267347",
+          bg: "rgba(38, 115, 71, 0.11)",
+          note: "Landmark progress from Baby KJ's bespoke CRISPR therapy, novel AI antibiotic classes in mice, and intismeran's Phase 3 melanoma win.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>'
+        },
+        {
+          id: "diag",
+          name: "Detection & Diagnosis",
+          short: "Diagnostics",
+          weight: 0.15,
+          base: 6,
+          color: "#A96008",
+          bg: "rgba(169, 96, 8, 0.11)",
+          note: "Strong benchmarks (MAI-DxO, Delphi-2M) tempered sharply by the 142,250-person NHS-Galleri trial missing its primary late-stage endpoint.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>'
+        },
+        {
+          id: "trials",
+          name: "Clinical Validation",
+          short: "Clinical Trials",
+          weight: 0.25,
+          base: 2,
+          color: "#9E2F4B",
+          bg: "rgba(158, 47, 75, 0.11)",
+          bottleneck: true,
+          note: "Heaviest weight because human proof is what counts. Rentosertib and GB-0895 entered Phase 3, yet zero fully AI-designed drugs are FDA-approved.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>'
+        },
+        {
+          id: "scale",
+          name: "Access & Regulation",
+          short: "Access & Reg",
+          weight: 0.10,
+          base: 3,
+          color: "#5E4A8A",
+          bg: "rgba(94, 74, 138, 0.11)",
+          note: "NHS liquid biopsy rollout, joint FDA-EMA AI principles, and new FDA draft paths for individualized gene editing are opening the runway.",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.9-4"/></svg>'
+        }
+      ];
+
+      const PILLAR_MAP = Object.fromEntries(PILLARS.map(p => [p.id, p]));
+
+      const RAW_EVENTS = [
+        {
+          id: "baseline-2025-04-20",
+          date: "2025-04-20",
+          kind: "baseline",
+          pillar: "bio",
+          title: "Mission clock starts (60 Minutes baseline)",
+          shortLabel: "Start",
+          tier: "Baseline",
+          cred: 10,
+          deltas: {},
+          summary: "Demis Hassabis tells CBS 60 Minutes AI may help cure all diseases within roughly a decade. The index opens at 5.0/100, reflecting AlphaFold 3, early approved CRISPR therapies (such as exa-cel), narrow diagnostic AI tools, and zero FDA-approved fully AI-designed drugs.",
+          caveat: "Anchor point matches Edition 1's original 5/100 starting line.",
+          sourceLabel: "CBS 60 Minutes",
+          sourceTitle: "Demis Hassabis 60 Minutes interview transcript (20 Apr 2025)",
+          sourceUrl: "https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/"
+        },
+        {
+          id: "recursion-cuts-2025-05-05",
+          date: "2025-05-05",
+          kind: "setback",
+          pillar: "trials",
+          title: "Recursion halts two Phase 2 rare-disease programs",
+          tier: "Trial setback",
+          cred: 8,
+          deltas: { trials: -1 },
+          summary: "Following its Exscientia combination, Recursion discontinued REC-2282 (neurofibromatosis type 2) after crossing a Phase 2 futility threshold and halted REC-994 (cerebral cavernous malformation) after extension data failed to separate from placebo/natural history.",
+          caveat: "Other pipeline assets (such as REC-4881) continued, but the cuts show faster discovery does not bypass clinical attrition.",
+          sourceLabel: "Pharm. Tech.",
+          sourceTitle: "Recursion axes drug programmes to streamline pipeline (May 2025)",
+          sourceUrl: "https://www.pharmaceutical-technology.com/news/recursion-axes-drug-programmes-to-streamline-pipeline/"
+        },
+        {
+          id: "baby-kj-2025-05-15",
+          date: "2025-05-15",
+          kind: "win",
+          pillar: "cures",
+          landmark: true,
+          callout: { text: "Baby KJ CRISPR", dx: 18, dy: 28, anchor: "start" },
+          title: "First patient-specific on-demand CRISPR therapy in a human",
+          tier: "Peer-reviewed · NEJM",
+          cred: 9,
+          deltas: { cures: 4 },
+          summary: "At CHOP and Penn Medicine, a custom LNP-delivered CRISPR base editor was built in under six months for infant KJ Muldoon, diagnosed with severe CPS1 deficiency (~50% early-infant mortality). After two infusions at ~7 and 8 months, he tolerated more dietary protein and halved nitrogen-scavenger medication with no serious adverse events.",
+          caveat: "Single-patient (n = 1) case report; long-term safety and durability remain under follow-up.",
+          sourceLabel: "NEJM (PubMed)",
+          sourceTitle: "Musunuru et al., Patient-Specific In Vivo Gene Editing to Treat a Rare Genetic Disease, N Engl J Med (15 May 2025)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/40373211/"
+        },
+        {
+          id: "nhs-liquid-2025-05-29",
+          date: "2025-05-29",
+          kind: "win",
+          pillar: "scale",
+          title: "NHS England launches nationwide blood-test-first liquid biopsy",
+          tier: "Health rollout",
+          cred: 8,
+          deltas: { scale: 3, diag: 1 },
+          summary: "NHS England became the first national health system to routinely roll out circulating tumor DNA (ctDNA) liquid biopsies ahead of tissue biopsies for thousands of patients with suspected lung cancer and advanced breast cancer, speeding up targeted drug matching.",
+          caveat: "Carried forward from Edition 1 as a verified real-world deployment milestone.",
+          sourceLabel: "The Guardian",
+          sourceTitle: "NHS England rolls out DNA blood test to tailor cancer care (29 May 2025)",
+          sourceUrl: "https://www.theguardian.com/society/2025/may/29/revolutionary-dna-blood-test-to-offer-thousands-in-england-tailored-cancer-care"
+        },
+        {
+          id: "rentosertib-ph2a-2025-06-03",
+          date: "2025-06-03",
+          kind: "win",
+          pillar: "trials",
+          landmark: true,
+          callout: { text: "Rentosertib Ph2a", dx: -4, dy: -22, anchor: "end" },
+          title: "Rentosertib Phase 2a results published in Nature Medicine",
+          tier: "Peer-reviewed · Ph2a",
+          cred: 8,
+          deltas: { trials: 3, design: 1 },
+          summary: "Insilico Medicine's rentosertib (ISM001-055) - with both its TNIK target and molecule generated by AI - completed a 12-week randomized, placebo-controlled Phase 2a trial in 71 IPF patients (NCT05938920). It met its primary safety endpoint, and the 60 mg once-daily arm showed a +98.4 mL mean FVC change vs. -20.3 mL for placebo.",
+          caveat: "Small 12-week study; larger, longer Phase 3 testing is required to confirm real clinical benefit.",
+          sourceLabel: "Nat Med (PubMed)",
+          sourceTitle: "A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial, Nat Med (3 Jun 2025)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/40461817/"
+        },
+        {
+          id: "boltz2-2025-06-18",
+          date: "2025-06-18",
+          kind: "win",
+          pillar: "design",
+          title: "Boltz-2 brings open-source binding-affinity prediction",
+          tier: "Preprint · MIT license",
+          cred: 7,
+          deltas: { design: 3 },
+          summary: "MIT CSAIL, the Jameel Clinic, and Recursion released Boltz-2 openly (announced 6 Jun, preprint 18 Jun), jointly predicting biomolecular 3D complexes and small-molecule binding affinities at accuracy approaching costly physics-based FEP simulations.",
+          caveat: "Preprint and computational benchmark; still needs wet-lab confirmation on each drug program.",
+          sourceLabel: "bioRxiv / MIT",
+          sourceTitle: "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction, bioRxiv (18 Jun 2025)",
+          sourceUrl: "https://www.biorxiv.org/content/10.1101/2025.06.14.659707v1"
+        },
+        {
+          id: "maidxo-2025-06-27",
+          date: "2025-06-27",
+          kind: "win",
+          pillar: "diag",
+          title: "MAI-DxO hits 80-85.5% on stepwise NEJM diagnosis cases",
+          tier: "Preprint · arXiv",
+          cred: 7,
+          deltas: { diag: 3 },
+          summary: "Microsoft AI introduced MAI-DxO, an orchestrator mimicking a panel of physicians ordering iterative questions and tests across 304 difficult NEJM clinicopathological cases. Paired with o3, it hit 80% accuracy at 20% lower simulated cost than solo generalist physicians (20% baseline), and 85.5% in max-accuracy mode.",
+          caveat: "Benchmark evaluation where physicians worked solo without outside tools; not yet a live clinical trial.",
+          sourceLabel: "arXiv:2506.22405",
+          sourceTitle: "Sequential Diagnosis with Language Models (MAI-DxO), arXiv:2506.22405 (27 Jun 2025)",
+          sourceUrl: "https://arxiv.org/abs/2506.22405"
+        },
+        {
+          id: "chai2-2025-07-06",
+          date: "2025-07-06",
+          kind: "win",
+          pillar: "design",
+          title: "Chai-2 achieves 16-20% zero-shot antibody design hit rates",
+          tier: "Preprint · Wet-lab",
+          cred: 7,
+          deltas: { design: 3 },
+          summary: "Chai Discovery reported a 16-20% experimental hit rate for zero-shot de novo antibody design - over 100x above legacy computational methods. Testing 20 or fewer designs per target produced confirmed binders for roughly half of previously untargeted antigens in under two weeks.",
+          caveat: "Closed-weights system and preprint; wet-lab binding does not yet prove clinical safety or efficacy.",
+          sourceLabel: "bioRxiv",
+          sourceTitle: "Zero-shot antibody design in a 24-well plate (Chai-2), bioRxiv (6 Jul 2025)",
+          sourceUrl: "https://www.biorxiv.org/content/10.1101/2025.07.05.663018v1"
+        },
+        {
+          id: "mit-abx-2025-08-14",
+          date: "2025-08-14",
+          kind: "win",
+          pillar: "cures",
+          title: "Generative AI designs two novel antibiotic classes",
+          tier: "Peer-reviewed · Cell",
+          cred: 8,
+          deltas: { cures: 2, design: 1 },
+          summary: "MIT's James Collins group used generative AI to design structurally distinct molecules targeting multidrug-resistant N. gonorrhoeae (NG1) and MRSA (DN1). Of 24 synthesized compounds, 7 showed selective antibacterial activity, and the two leads reduced bacterial burden in mouse infection models.",
+          caveat: "Preclinical animal models; human safety, dosing, and resistance testing are still years away.",
+          sourceLabel: "Cell (PubMed)",
+          sourceTitle: "A generative deep learning approach to de novo antibiotic design, Cell (14 Aug 2025)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/40816267/"
+        },
+        {
+          id: "delphi2m-2025-09-17",
+          date: "2025-09-17",
+          kind: "win",
+          pillar: "diag",
+          title: "Delphi-2M forecasts trajectories across 1,000+ diseases",
+          tier: "Peer-reviewed · Nature",
+          cred: 9,
+          deltas: { diag: 3 },
+          summary: "EMBL, DKFZ, and University of Copenhagen adapted a GPT-style transformer trained on 400,000 UK Biobank participants and validated it unchanged on 1.9 million Danish records. It estimates rates across more than 1,000 diseases up to 20 years ahead, matching specialized single-disease models.",
+          caveat: "Observational population risk forecasting, not yet proven to change clinical outcomes in prospective care.",
+          sourceLabel: "Nature (PubMed)",
+          sourceTitle: "Learning the natural history of human disease with generative transformers, Nature (17 Sep 2025)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/40963019/"
+        },
+        {
+          id: "c2s-scale-2025-10-15",
+          date: "2025-10-15",
+          kind: "win",
+          pillar: "bio",
+          title: "C2S-Scale 27B proposes a new cancer immunotherapy cue",
+          tier: "Lab-validated model",
+          cred: 6,
+          deltas: { bio: 2 },
+          summary: "Google and Yale's open 27B-parameter single-cell model (built on Gemma) ran virtual screens and predicted that pairing silmitasertib with interferon could make 'cold' tumors more visible to the immune system. Yale researchers validated the prediction in living human cells.",
+          caveat: "Early in-vitro biological hypothesis; has not yet been tested in animal trials or patients.",
+          sourceLabel: "Google Blog",
+          sourceTitle: "How a Gemma model helped discover a new potential cancer therapy pathway (15 Oct 2025)",
+          sourceUrl: "https://blog.google/innovation-and-ai/products/google-gemma-ai-cancer-therapy-discovery/"
+        },
+        {
+          id: "boltzgen-2025-10-26",
+          date: "2025-10-26",
+          kind: "win",
+          pillar: "design",
+          title: "BoltzGen releases open all-atom universal binder design",
+          tier: "Open source · MIT",
+          cred: 7,
+          deltas: { design: 2 },
+          summary: "MIT released BoltzGen under an open MIT license, unifying structure prediction and inverse design in a single all-atom diffusion model capable of designing nanobodies, Fabs, peptides, and miniproteins against proteins, small molecules, and nucleic acids.",
+          caveat: "Broadly usable open research tool; therapeutic candidates still require full preclinical development.",
+          sourceLabel: "GitHub (MIT)",
+          sourceTitle: "BoltzGen: Toward Universal Binder Design (MIT, Oct 2025)",
+          sourceUrl: "https://github.com/HannesStark/boltzgen"
+        },
+        {
+          id: "gb0895-ph3-2025-12-01",
+          date: "2025-12-01",
+          kind: "win",
+          pillar: "trials",
+          title: "AI-engineered antibody GB-0895 enters Phase 3 (SOLAIRIA)",
+          tier: "Phase 3 started",
+          cred: 7,
+          deltas: { trials: 2 },
+          summary: "Generate:Biomedicines initiated the global Phase 3 SOLAIRIA program (SOLAIRIA-1: NCT07276724; SOLAIRIA-2: NCT07359846) testing GB-0895, an AI-engineered, long-acting anti-TSLP monoclonal antibody dosed every 6 months for severe uncontrolled asthma.",
+          caveat: "Trial enrollment ongoing into 2027; targets a validated pathway (TSLP) rather than a brand-new target.",
+          sourceLabel: "ClinicalTrials.gov",
+          sourceTitle: "SOLAIRIA-1 Phase 3 study of GB-0895 in severe asthma (NCT07276724)",
+          sourceUrl: "https://clinicaltrials.gov/study/NCT07276724"
+        },
+        {
+          id: "fda-ema-gaip-2026-01-14",
+          date: "2026-01-14",
+          kind: "win",
+          pillar: "scale",
+          title: "FDA and EMA issue joint Good AI Practice principles",
+          tier: "Regulatory framework",
+          cred: 9,
+          deltas: { scale: 3 },
+          summary: "The US FDA and European Medicines Agency jointly published 10 guiding principles covering AI used across the entire medicine lifecycle - from nonclinical research and clinical trials to manufacturing and post-marketing safety monitoring.",
+          caveat: "High-level, non-binding harmonization framework rather than enforceable law.",
+          sourceLabel: "FDA / EMA (PDF)",
+          sourceTitle: "FDA-EMA Guiding Principles of Good AI Practice in Drug Development (14 Jan 2026)",
+          sourceUrl: "https://www.fda.gov/media/189581/download"
+        },
+        {
+          id: "isomorphic-delay-2026-01-20",
+          date: "2026-01-20",
+          kind: "setback",
+          pillar: "trials",
+          title: "Isomorphic Labs pushes first clinical trials back a year",
+          tier: "Timeline delay",
+          cred: 8,
+          deltas: { trials: -2 },
+          summary: "At Davos, Demis Hassabis said Isomorphic Labs expected its first AI-designed drugs to reach human clinical trials by late 2026 rather than the earlier end-of-2025 goal. As of late December 2026, no company-sponsored trial had yet appeared as actively dosing on public registries.",
+          caveat: "Even with historic 2026 funding ($2.1B Series B, $5B Series C), moving molecules into humans takes longer than predicted.",
+          sourceLabel: "Life Sci. Daily",
+          sourceTitle: "Isomorphic Labs clinical trial timeline update following Davos (2026)",
+          sourceUrl: "https://lifesciencedaily.news/isomorphic-labs-clinical-trial-timeline-series-c/"
+        },
+        {
+          id: "alphagenome-2026-01-28",
+          date: "2026-01-28",
+          kind: "win",
+          pillar: "bio",
+          landmark: true,
+          callout: { text: "AlphaGenome", dx: 4, dy: 28, anchor: "start" },
+          title: "AlphaGenome published in Nature",
+          tier: "Peer-reviewed · Nature",
+          cred: 9,
+          deltas: { bio: 4 },
+          summary: "Following its June 2025 preprint, Google DeepMind's AlphaGenome was published in Nature. The unified DNA model ingests up to 1 million base pairs at single-base resolution to forecast how genetic variants alter gene expression, splicing, chromatin accessibility, and 3D genome folding.",
+          caveat: "Focuses on molecular regulation rather than directly predicting whole-organism clinical outcomes.",
+          sourceLabel: "Nature (PubMed)",
+          sourceTitle: "Advancing regulatory variant effect prediction with AlphaGenome, Nature (28 Jan 2026)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/41606153/"
+        },
+        {
+          id: "isodde-2026-02-10",
+          date: "2026-02-10",
+          kind: "win",
+          pillar: "design",
+          title: "Isomorphic Labs unveils its IsoDDE drug-design engine",
+          tier: "Technical report",
+          cred: 6,
+          deltas: { design: 3 },
+          summary: "Isomorphic Labs detailed the Isomorphic Labs Drug Design Engine (IsoDDE), extending beyond AlphaFold 3 to combine structure prediction, blind binding-pocket identification from sequence, and affinity estimation across small molecules and antibody-antigen interfaces.",
+          caveat: "Proprietary engine reported via company technical article; clinical validation in humans is still pending.",
+          sourceLabel: "Isomorphic Labs",
+          sourceTitle: "The Isomorphic Labs Drug Design Engine unlocks a new frontier beyond AlphaFold (10 Feb 2026)",
+          sourceUrl: "https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier"
+        },
+        {
+          id: "fda-pm-2026-02-23",
+          date: "2026-02-23",
+          kind: "win",
+          pillar: "scale",
+          title: "FDA drafts 'plausible mechanism' pathway for N-of-1 therapies",
+          tier: "FDA draft guidance",
+          cred: 9,
+          deltas: { scale: 4, cures: 1 },
+          summary: "Prompted in part by bespoke cases like Baby KJ, the FDA issued draft guidance (Docket FDA-2026-D-1256) outlining how individualized therapies targeting specific genetic conditions with a known biological cause can be evaluated when standard randomized trials are impossible.",
+          caveat: "Draft guidance subject to public comment and finalization; reimbursement and cost hurdles remain.",
+          sourceLabel: "FDA.gov",
+          sourceTitle: "FDA Draft Guidance: Plausible Mechanism Framework for Individualized Therapies (23 Feb 2026)",
+          sourceUrl: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-plausible-mechanism-framework-develop-individualized-therapies-target-specific"
+        },
+        {
+          id: "evo2-2026-03-04",
+          date: "2026-03-04",
+          kind: "win",
+          pillar: "bio",
+          title: "Evo 2 published in Nature (plus viable AI-designed phages)",
+          tier: "Peer-reviewed · Nature",
+          cred: 9,
+          deltas: { bio: 3, cures: 1 },
+          summary: "Arc Institute, Stanford, NVIDIA, and collaborators published Evo 2 in Nature - an open DNA foundation model trained across all domains of life for mutation-effect prediction and generative design. Using Evo models, the team also synthesized 16 viable AI-designed bacteriophages able to kill resistant bacteria (bioRxiv, Sep 2025).",
+          caveat: "Whole-genome generation also raises biosecurity questions; training intentionally excluded eukaryotic viral pathogens.",
+          sourceLabel: "Nature (PubMed)",
+          sourceTitle: "Genome modelling and design across all domains of life with Evo 2, Nature (4 Mar 2026)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/41781614/"
+        },
+        {
+          id: "nhs-galleri-2026-05-30",
+          date: "2026-05-30",
+          kind: "setback",
+          pillar: "diag",
+          callout: { text: "NHS-Galleri miss", dx: 0, dy: 28, anchor: "middle" },
+          title: "NHS-Galleri blood-test trial misses primary endpoint (142,250 people)",
+          tier: "Peer-reviewed · NEJM RCT",
+          cred: 10,
+          deltas: { diag: -3, trials: -1 },
+          summary: "The world's largest randomized multi-cancer early detection trial (presented at ASCO 30 May; published in NEJM and Nature Medicine 22 Sep 2026) found no statistically significant drop in combined stage III/IV cancers across 12 prespecified types (IRR 1.03, 95% CI 0.92-1.14, P = 0.63). Stage IV alone showed a modest secondary signal (IRR 0.86, 95% CI 0.74-1.00).",
+          caveat: "The trial had very high specificity (~99.6%), but missed roughly two-thirds of cancers overall; longer follow-up continues.",
+          sourceLabel: "NEJM (PubMed)",
+          sourceTitle: "Effect of Screening with Multicancer Early-Detection Test on Late-Stage Cancer Diagnosis, N Engl J Med (22 Sep 2026)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/42776074/"
+        },
+        {
+          id: "interpath-001-2026-08-19",
+          date: "2026-08-19",
+          kind: "win",
+          pillar: "cures",
+          landmark: true,
+          callout: { text: "Intismeran Ph3 win", dx: -4, dy: -22, anchor: "end" },
+          title: "Personalized mRNA cancer therapy wins Phase 3 (INTerpath-001)",
+          tier: "Peer-reviewed · NEJM Ph3",
+          cred: 10,
+          deltas: { cures: 5, trials: 4 },
+          summary: "In Merck and Moderna's Phase 3 trial (n = 1,137, resected stage IIB-IV melanoma; topline 19 Aug, ESMO 24 Oct, NEJM 11 Nov 2026), bespoke intismeran autogene plus pembrolizumab raised 24-month recurrence-free survival to 82.2% vs. 70.0% (P < 0.001; piecewise HR 0.42 after 6 months). Distant-metastasis-free survival reached 88.5% vs. 80.2% (P = 0.002).",
+          caveat: "First Phase 3 win for an individualized mRNA cancer therapy (NCT05933577); uses computational neoantigen selection rather than purely generative AI drug design.",
+          sourceLabel: "NEJM (PubMed)",
+          sourceTitle: "Intismeran Autogene plus Pembrolizumab for Resected Stage IIB to IV Melanoma, N Engl J Med (11 Nov 2026)",
+          sourceUrl: "https://pubmed.ncbi.nlm.nih.gov/43013837/"
+        },
+        {
+          id: "rentosertib-ph3-2026-09-09",
+          date: "2026-09-09",
+          kind: "win",
+          pillar: "trials",
+          callout: { text: "Rentosertib Ph3", dx: 2, dy: 28, anchor: "start" },
+          title: "Rentosertib doses first patient in Phase 3 (GENESIS-IPF-3)",
+          tier: "Phase 3 started",
+          cred: 8,
+          deltas: { trials: 3 },
+          summary: "Insilico Medicine dosed the first patient in its 52-week, randomized, double-blind Phase 3 trial (GENESIS-IPF-3) evaluating rentosertib in idiopathic pulmonary fibrosis - the furthest any candidate with both an AI-discovered target and AI-designed molecule has reached.",
+          caveat: "Dosing just started; pivotal efficacy and safety results will not arrive until the 52-week trial completes.",
+          sourceLabel: "PR Newswire",
+          sourceTitle: "Insilico Medicine doses first patient in GENESIS-IPF-3 Phase III trial (9 Sep 2026)",
+          sourceUrl: "https://www.prnewswire.com/news-releases/insilico-medicine-doses-first-patient-in-genesis-ipf-3-the-worlds-first-phase-iii-trial-of-a-generative-ai-driven-innovative-drug-302873749.html"
+        },
+        {
+          id: "fda-genome-bla-2026-10-27",
+          date: "2026-10-27",
+          kind: "win",
+          pillar: "scale",
+          title: "FDA issues BLA draft guidance for individualized genome editing",
+          tier: "FDA draft guidance",
+          cred: 9,
+          deltas: { scale: 3 },
+          summary: "Building on its February framework, the FDA proposed an 'individualized feature space' approach (Docket FDA-2026-D-11783): once a core genome-editing platform is approved, sponsors could swap in new patient-specific guide RNAs using lab and mechanism data instead of running a brand-new trial per mutation.",
+          caveat: "Draft guidance; broad access still depends on manufacturing speed, safety tracking, and payer models.",
+          sourceLabel: "FDA.gov",
+          sourceTitle: "FDA Draft Guidance: Individualized Human Genome Editing Products - BLA Considerations (27 Oct 2026)",
+          sourceUrl: "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/individualized-human-genome-editing-products-considerations-bla-submission-and-postapproval"
+        },
+        {
+          id: "alphagenome2-2026-11-11",
+          date: "2026-11-11",
+          kind: "win",
+          pillar: "bio",
+          landmark: true,
+          callout: { text: "AlphaGenome 2", dx: -4, dy: -22, anchor: "end" },
+          title: "AlphaGenome 2 adds single-cell DNA modeling (after 9B-variant Atlas)",
+          tier: "Model release · API",
+          cred: 7,
+          deltas: { bio: 4 },
+          summary: "Following the September 2026 AlphaGenome Atlas (a 1-petabyte map pre-scoring all 9 billion possible single-letter human DNA variants), Google DeepMind released AlphaGenome 2, trained on 107M+ single-cell profiles across 68 tissues to predict mutation effects inside specific cell types and disease states.",
+          caveat: "Company release with non-commercial API; independent peer-reviewed evaluation is still forthcoming.",
+          sourceLabel: "DeepMind Blog",
+          sourceTitle: "AlphaGenome 2: Deciphering how cells read DNA to better understand disease (11 Nov 2026)",
+          sourceUrl: "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
+        }
+      ];
+
+      const COMPANION_SOURCES = [
+        {
+          title: "NHS-Galleri companion performance paper, Nature Medicine (22 Sep 2026)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/42773209/"
+        },
+        {
+          title: "King et al., Generative design of novel bacteriophages with genome language models, bioRxiv (17 Sep 2025)",
+          url: "https://www.biorxiv.org/content/10.1101/2025.09.12.675911v1"
+        },
+        {
+          title: "Google DeepMind, AlphaGenome Atlas: 9 billion human DNA variants (8 Sep 2026)",
+          url: "https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/"
+        }
+      ];
+
+      function parseUTC(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+
+      const T0 = parseUTC(MISSION_START);
+      const T1 = parseUTC(MISSION_END);
+      const T_AUDIT = parseUTC(AUDIT_DATE);
+      const TOTAL_MS = T1 - T0;
+      const TOTAL_DAYS = Math.round(TOTAL_MS / MS_DAY);
+
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      function fmtDate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
+      }
+      function fmtDateUpper(iso) {
+        return fmtDate(iso).toUpperCase();
+      }
+      function fmtSigned(v, dec = 2) {
+        const n = Number(v.toFixed(dec));
+        if (n > 0) return `+${n.toFixed(dec)}`;
+        if (n < 0) return `${n.toFixed(dec)}`;
+        return "0.00";
+      }
+
+      function computeComposite(scores) {
+        let s = 0;
+        for (const p of PILLARS) s += scores[p.id] * p.weight;
+        return Math.round(s * 100) / 100;
+      }
+
+      function linearPaceAt(t) {
+        const u = Math.max(0, Math.min(1, (t - T0) / TOTAL_MS));
+        return 5 + 95 * u;
+      }
+
+      function scurvePaceAt(t) {
+        const u = Math.max(0, Math.min(1, (t - T0) / TOTAL_MS));
+        const k = 6.0;
+        const mid = 0.55;
+        const s0 = 1 / (1 + Math.exp(-k * (0 - mid)));
+        const s1 = 1 / (1 + Math.exp(-k * (1 - mid)));
+        const su = 1 / (1 + Math.exp(-k * (u - mid)));
+        return 5 + 95 * (su - s0) / (s1 - s0);
+      }
+
+      // Build chronological state
+      const running = Object.fromEntries(PILLARS.map(p => [p.id, p.base]));
+      const EVENTS = RAW_EVENTS.map((ev, idx) => {
+        const prev = computeComposite(running);
+        for (const [k, v] of Object.entries(ev.deltas)) {
+          running[k] = Math.max(0, Math.min(100, running[k] + v));
+        }
+        const score = computeComposite(running);
+        const delta = Math.round((score - prev) * 100) / 100;
+        return {
+          ...ev,
+          index: idx,
+          t: parseUTC(ev.date),
+          score,
+          delta,
+          pillars: { ...running }
+        };
+      });
+
+      const LATEST = EVENTS[EVENTS.length - 1];
+      const BASE_SCORE = EVENTS[0].score;
+      const AUDIT_ELAPSED_YRS = (T_AUDIT - T0) / (365.25 * MS_DAY);
+      const AVG_RATE_YR = (LATEST.score - BASE_SCORE) / AUDIT_ELAPSED_YRS;
+      const EST_ARRIVAL_YEAR = Math.round(2025.3 + (100 - BASE_SCORE) / AVG_RATE_YR);
+      const TREND_AT_2035 = BASE_SCORE + AVG_RATE_YR * 10;
+
+      function trendPaceAt(t) {
+        const yrs = Math.max(0, (t - T0) / (365.25 * MS_DAY));
+        return Math.min(100, BASE_SCORE + AVG_RATE_YR * yrs);
+      }
+
+      // Populate hero snapshot plate
+      function initHero() {
+        const linAudit = linearPaceAt(T_AUDIT);
+        const scAudit = scurvePaceAt(T_AUDIT);
+        const gain = LATEST.score - BASE_SCORE;
+        const wins = EVENTS.filter(e => e.kind === "win").length;
+        const setbacks = EVENTS.filter(e => e.kind === "setback").length;
+
+        document.getElementById("heroScore").textContent = LATEST.score.toFixed(1);
+        document.getElementById("heroDelta").textContent = `+${gain.toFixed(1)} pts`;
+        document.getElementById("heroPace").textContent = `from ${BASE_SCORE.toFixed(1)} baseline · avg +${AVG_RATE_YR.toFixed(1)} / yr`;
+        document.getElementById("heroLinRef").textContent = `(${linAudit.toFixed(1)})`;
+        const linDiff = LATEST.score - linAudit;
+        const linEl = document.getElementById("heroLinDiff");
+        linEl.textContent = `${linDiff >= 0 ? "+" : ""}${linDiff.toFixed(1)} pts`;
+        linEl.className = `pm-val ${linDiff >= 0 ? "pos" : "warn"}`;
+
+        document.getElementById("heroScRef").textContent = `(${scAudit.toFixed(1)})`;
+        const scDiff = LATEST.score - scAudit;
+        const scEl = document.getElementById("heroScDiff");
+        scEl.textContent = `${scDiff >= 0 ? "+" : ""}${scDiff.toFixed(1)} pts`;
+        scEl.className = `pm-val ${scDiff >= 0 ? "pos" : "warn"}`;
+
+        document.getElementById("heroCounts").textContent = `${wins} wins · ${setbacks} setbacks`;
+        document.getElementById("heroBarFill").style.width = `${LATEST.score}%`;
+        document.getElementById("heroBarLin").style.left = `${linAudit}%`;
+        const mTrend = document.getElementById("methodTrend2035");
+        if (mTrend) mTrend.textContent = String(Math.round(TREND_AT_2035));
+        const mArr = document.getElementById("methodArrival");
+        if (mArr) mArr.textContent = String(EST_ARRIVAL_YEAR);
+      }
+
+      // Live decade clock
+      function updateClock() {
+        const now = Date.now();
+        const clamped = Math.max(T0, Math.min(T1, now));
+        const pct = ((clamped - T0) / TOTAL_MS) * 100;
+        const daysIn = Math.floor((clamped - T0) / MS_DAY);
+        const daysLeft = Math.max(0, Math.ceil((T1 - clamped) / MS_DAY));
+        document.getElementById("clockPct").textContent = `${pct.toFixed(1)}%`;
+        document.getElementById("clockDaysIn").textContent = daysIn.toLocaleString("en-US");
+        document.getElementById("clockDaysLeft").textContent = daysLeft.toLocaleString("en-US");
+        document.getElementById("clockFill").style.width = `${pct.toFixed(3)}%`;
+        document.getElementById("clockNeedle").style.left = `${pct.toFixed(3)}%`;
+      }
+
+      // Chart state
+      const state = {
+        range: "zoom",      // "zoom" | "decade"
+        yFull: false,       // true -> 0-100 in zoom mode
+        showLinear: true,
+        showScurve: true,
+        showTrend: false,
+        showPillars: false,
+        showV1: false,
+        activeIdx: EVENTS.length - 1,
+        hovering: false,
+        filterKind: "all",
+        filterPillar: "all",
+        sort: "newest"
+      };
+
+      const svg = document.getElementById("progressSvg");
+      const stage = document.getElementById("chartStage");
+      const tooltip = document.getElementById("chartTooltip");
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      function el(tag, attrs = {}, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      // Build pillar legend
+      function initPillarLegend() {
+        const wrap = document.getElementById("pillarLegend");
+        wrap.innerHTML = PILLARS.map(p =>
+          `<span class="pl-item"><span class="pl-dot" style="background:${p.color};"></span>${p.short} (${LATEST.pillars[p.id]})</span>`
+        ).join("");
+      }
+
+      function syncChartButtons() {
+        document.getElementById("btnRangeZoom").setAttribute("aria-pressed", String(state.range === "zoom"));
+        document.getElementById("btnRangeDecade").setAttribute("aria-pressed", String(state.range === "decade"));
+        document.getElementById("togLinear").setAttribute("aria-pressed", String(state.showLinear));
+        document.getElementById("togScurve").setAttribute("aria-pressed", String(state.showScurve));
+        document.getElementById("togTrend").setAttribute("aria-pressed", String(state.showTrend));
+        document.getElementById("togPillars").setAttribute("aria-pressed", String(state.showPillars));
+        document.getElementById("togV1").setAttribute("aria-pressed", String(state.showV1));
+        document.getElementById("pillarLegend").classList.toggle("visible", state.showPillars);
+
+        const yBtn = document.getElementById("btnYScale");
+        if (state.range === "decade") {
+          yBtn.textContent = "Y-axis: 0-100 (full)";
+          yBtn.disabled = true;
+          document.getElementById("chartSubtitle").textContent =
+            `Full ten-year window (Apr 2025 - Apr 2035). At the current +${AVG_RATE_YR.toFixed(1)} pts/yr average, a straight line reaches ~${Math.round(TREND_AT_2035)} by 2035 (100 around ~${EST_ARRIVAL_YEAR}).`;
+        } else {
+          const yMax = state.yFull ? 100 : (state.showPillars ? 30 : 25);
+          yBtn.disabled = false;
+          yBtn.textContent = state.yFull ? "Y-axis: 0-100 (zoom in)" : `Y-axis: 0-${yMax} (of 100)`;
+          document.getElementById("chartSubtitle").textContent =
+            `Composite 0-100 index across ${EVENTS.length} dated checkpoints (Apr 2025 - Dec 2026). Hover or click to inspect.`;
+        }
+      }
+
+      let lastGeom = null;
+
+      function renderChart() {
+        const rect = stage.getBoundingClientRect();
+        const isNarrow = rect.width < 680;
+        const W = Math.max(320, Math.round(rect.width - (isNarrow ? 12 : 32)));
+        const H = isNarrow ? 310 : 420;
+        const isDecade = state.range === "decade";
+
+        const pad = {
+          top: 26,
+          right: isDecade ? (isNarrow ? 22 : 168) : (isNarrow ? 24 : 112),
+          bottom: 40,
+          left: isNarrow ? 36 : 48
+        };
+        const pw = W - pad.left - pad.right;
+        const ph = H - pad.top - pad.bottom;
+
+        const nowDate = new Date();
+        const nowT = Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth(), nowDate.getUTCDate());
+        const xMin = T0;
+        const xZoomEnd = Math.max(T_AUDIT, Math.min(nowT, T1));
+        const xMax = isDecade ? T1 : xZoomEnd;
+        const yMin = 0;
+        const yMax = (isDecade || state.yFull) ? 100 : (state.showPillars ? 30 : 25);
+
+        const sx = t => pad.left + ((t - xMin) / (xMax - xMin)) * pw;
+        const sy = v => pad.top + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+        lastGeom = { W, H, pad, pw, ph, xMin, xMax, yMin, yMax, sx, sy, isNarrow, isDecade };
+
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML = "";
+
+        const defs = el("defs");
+        const grad = el("linearGradient", { id: "areaGrad", x1: "0", y1: "0", x2: "0", y2: "1" });
+        grad.appendChild(el("stop", { offset: "0%", "stop-color": "#0A6C67", "stop-opacity": "0.18" }));
+        grad.appendChild(el("stop", { offset: "100%", "stop-color": "#0A6C67", "stop-opacity": "0.01" }));
+        defs.appendChild(grad);
+
+        const clip = el("clipPath", { id: "plotClip" });
+        clip.appendChild(el("rect", { x: pad.left - 2, y: pad.top - 10, width: pw + 4, height: ph + 12 }));
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        // Background zone tint in Full Decade view
+        if (isDecade) {
+          const auditX = sx(T_AUDIT);
+          svg.appendChild(el("rect", {
+            x: pad.left,
+            y: pad.top,
+            width: Math.max(0, auditX - pad.left),
+            height: ph,
+            fill: "rgba(10, 108, 103, 0.045)"
+          }));
+          svg.appendChild(el("line", {
+            x1: auditX, y1: pad.top, x2: auditX, y2: pad.top + ph,
+            stroke: "#0A6C67", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.55
+          }));
+          if (!isNarrow) {
+            svg.appendChild(el("text", {
+              x: pad.left + 8, y: pad.top + 14,
+              fill: "#0A6C67", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 600
+            }, "RECORDED"));
+            svg.appendChild(el("text", {
+              x: auditX + 12, y: pad.top + 14,
+              fill: "#647180", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 500
+            }, "ILLUSTRATIVE PACE GUIDES TO 2035 (NOT FORECASTS)"));
+          }
+        }
+
+        // Y-axis gridlines
+        const yStep = yMax === 100 ? 20 : 5;
+        for (let y = 0; y <= yMax; y += yStep) {
+          const yy = sy(y);
+          svg.appendChild(el("line", {
+            x1: pad.left, y1: yy, x2: pad.left + pw, y2: yy,
+            stroke: y === 0 ? "#CEC7B8" : "#ECE7DD",
+            "stroke-width": y === 0 ? 1.2 : 1
+          }));
+          svg.appendChild(el("text", {
+            x: pad.left - 10, y: yy + 4,
+            "text-anchor": "end",
+            fill: "#647180",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": isNarrow ? 10 : 11
+          }, String(y)));
+        }
+
+        // X-axis ticks
+        const xTicks = [];
+        if (isDecade) {
+          for (let yr = 2025; yr <= 2035; yr += (isNarrow ? 2 : 1)) {
+            const t = yr === 2025 ? T0 : (yr === 2035 ? T1 : Date.UTC(yr, 3, 20));
+            xTicks.push({ t, label: yr === 2025 ? "Apr 25" : (yr === 2035 ? "Apr 35" : String(yr)) });
+          }
+        } else {
+          const zoomDates = isNarrow
+            ? [["2025-04-20", "Apr 25"], ["2025-09-01", "Sep 25"], ["2026-01-01", "Jan 26"], ["2026-06-01", "Jun 26"], ["2026-12-01", "Dec 26"]]
+            : [["2025-04-20", "Apr 2025"], ["2025-07-01", "Jul"], ["2025-10-01", "Oct"], ["2026-01-01", "Jan 2026"], ["2026-04-01", "Apr"], ["2026-07-01", "Jul"], ["2026-10-01", "Oct"], ["2026-12-20", "Dec 20"]];
+          for (const [iso, lbl] of zoomDates) {
+            const t = parseUTC(iso);
+            if (t <= xMax) xTicks.push({ t, label: lbl });
+          }
+        }
+        for (const tk of xTicks) {
+          const xx = sx(tk.t);
+          svg.appendChild(el("line", {
+            x1: xx, y1: pad.top + ph, x2: xx, y2: pad.top + ph + 5,
+            stroke: "#CEC7B8", "stroke-width": 1
+          }));
+          if (!isDecade && tk.label.includes("2026") && tk.label.startsWith("Jan")) {
+            svg.appendChild(el("line", {
+              x1: xx, y1: pad.top, x2: xx, y2: pad.top + ph,
+              stroke: "#E2DDD2", "stroke-width": 1, "stroke-dasharray": "2 4"
+            }));
+          }
+          svg.appendChild(el("text", {
+            x: xx, y: pad.top + ph + 20,
+            "text-anchor": tk.t === T0 ? "start" : (tk.t >= xMax - 20 * MS_DAY && isDecade ? "end" : "middle"),
+            fill: "#647180",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": isNarrow ? 9.5 : 10.5
+          }, tk.label));
+        }
+
+        const plotG = el("g", { "clip-path": "url(#plotClip)" });
+
+        // Helper for sampled smooth guide curves
+        function buildSampledPath(fn, tStart, tEnd, steps) {
+          let d = "";
+          for (let i = 0; i <= steps; i++) {
+            const t = tStart + (i / steps) * (tEnd - tStart);
+            const v = fn(t);
+            d += (i === 0 ? "M" : "L") + `${sx(t).toFixed(1)},${sy(v).toFixed(1)}`;
+          }
+          return d;
+        }
+
+        // Reference guides
+        if (state.showLinear) {
+          plotG.appendChild(el("path", {
+            d: buildSampledPath(linearPaceAt, T0, isDecade ? T1 : xMax, 40),
+            fill: "none", stroke: "#A96008", "stroke-width": 1.65,
+            "stroke-dasharray": "6 5", opacity: 0.78
+          }));
+        }
+
+        if (state.showScurve) {
+          plotG.appendChild(el("path", {
+            d: buildSampledPath(scurvePaceAt, T0, isDecade ? T1 : xMax, 120),
+            fill: "none", stroke: "#1D5B8C", "stroke-width": 1.75,
+            "stroke-dasharray": "2 4.5", "stroke-linecap": "round", opacity: 0.8
+          }));
+        }
+
+        if (state.showTrend) {
+          plotG.appendChild(el("path", {
+            d: buildSampledPath(trendPaceAt, T0, isDecade ? T1 : xMax, 40),
+            fill: "none", stroke: "#5C6B7A", "stroke-width": 1.5,
+            "stroke-dasharray": "8 4 2 4", opacity: 0.75
+          }));
+        }
+
+        // 6 Pillar curves overlay
+        if (state.showPillars) {
+          for (const p of PILLARS) {
+            let d = "";
+            for (let i = 0; i < EVENTS.length; i++) {
+              const ev = EVENTS[i];
+              d += (i === 0 ? "M" : "L") + `${sx(ev.t).toFixed(1)},${sy(ev.pillars[p.id]).toFixed(1)}`;
+            }
+            d += `L${sx(T_AUDIT).toFixed(1)},${sy(LATEST.pillars[p.id]).toFixed(1)}`;
+            plotG.appendChild(el("path", {
+              d, fill: "none", stroke: p.color, "stroke-width": 1.4, opacity: 0.62,
+              "stroke-linejoin": "round"
+            }));
+          }
+        }
+
+        // Main recorded area + polyline (extended flat from latest event to audit date)
+        let lineD = "";
+        for (let i = 0; i < EVENTS.length; i++) {
+          const ev = EVENTS[i];
+          lineD += (i === 0 ? "M" : "L") + `${sx(ev.t).toFixed(1)},${sy(ev.score).toFixed(1)}`;
+        }
+        lineD += `L${sx(T_AUDIT).toFixed(1)},${sy(LATEST.score).toFixed(1)}`;
+
+        const areaD = `${lineD}L${sx(T_AUDIT).toFixed(1)},${sy(0).toFixed(1)}L${sx(EVENTS[0].t).toFixed(1)},${sy(0).toFixed(1)}Z`;
+        plotG.appendChild(el("path", { d: areaD, fill: "url(#areaGrad)" }));
+        plotG.appendChild(el("path", {
+          d: lineD, fill: "none", stroke: "#0A6C67",
+          "stroke-width": isDecade ? 2.6 : 2.8,
+          "stroke-linejoin": "round", "stroke-linecap": "round"
+        }));
+
+        // Optional dashed extension if viewed past audit date
+        if (nowT > T_AUDIT + 2 * MS_DAY && nowT <= xMax) {
+          plotG.appendChild(el("line", {
+            x1: sx(T_AUDIT), y1: sy(LATEST.score),
+            x2: sx(nowT), y2: sy(LATEST.score),
+            stroke: "#0A6C67", "stroke-width": 1.5, "stroke-dasharray": "3 3", opacity: 0.55
+          }));
+        }
+
+        // v1 archive comparison marker (5 Jul 2025 -> 12.0 vs interpolated v2 curve)
+        if (state.showV1) {
+          const tv1 = parseUTC("2025-07-05");
+          const vx = sx(tv1);
+          const vy = sy(12.0);
+          let v2AtDate = BASE_SCORE;
+          for (let i = 0; i < EVENTS.length - 1; i++) {
+            const a = EVENTS[i], b = EVENTS[i + 1];
+            if (tv1 >= a.t && tv1 <= b.t) {
+              const frac = (tv1 - a.t) / (b.t - a.t || 1);
+              v2AtDate = a.score + frac * (b.score - a.score);
+              break;
+            }
+          }
+          const vy2 = sy(v2AtDate);
+          plotG.appendChild(el("line", {
+            x1: vx, y1: vy, x2: vx, y2: vy2,
+            stroke: "#647180", "stroke-width": 1.2, "stroke-dasharray": "2 2"
+          }));
+          plotG.appendChild(el("rect", {
+            x: vx - 5, y: vy - 5, width: 10, height: 10,
+            transform: `rotate(45 ${vx} ${vy})`,
+            fill: "#FFFFFF", stroke: "#4A5562", "stroke-width": 2
+          }));
+          if (!isNarrow) {
+            plotG.appendChild(el("text", {
+              x: vx + 10, y: vy - 6,
+              fill: "#3F4B58", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 600
+            }, "v1 draft: 12.0"));
+          }
+        }
+
+        svg.appendChild(plotG);
+
+        // End labels in Zoom mode (guide labels cleanly in right margin)
+        if (!isDecade && !isNarrow) {
+          const lx = sx(xMax) + 10;
+          const linEnd = linearPaceAt(xMax);
+          const scEnd = scurvePaceAt(xMax);
+          if (state.showLinear && linEnd <= yMax + 0.4) {
+            svg.appendChild(el("text", {
+              x: lx, y: sy(linEnd) + 3.5,
+              fill: "#A96008", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 600
+            }, `Linear ${linEnd.toFixed(1)}`));
+          }
+          if (state.showScurve && scEnd <= yMax) {
+            svg.appendChild(el("text", {
+              x: lx, y: sy(scEnd) + 3.5,
+              fill: "#1D5B8C", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 600
+            }, `S-curve ${scEnd.toFixed(1)}`));
+          }
+          if (state.showTrend && trendPaceAt(xMax) <= yMax && Math.abs(trendPaceAt(xMax) - LATEST.score) > 1.2) {
+            const trEnd = trendPaceAt(xMax);
+            svg.appendChild(el("text", {
+              x: lx, y: sy(trEnd) + 3.5,
+              fill: "#5C6B7A", "font-family": "JetBrains Mono, monospace", "font-size": 9.8, "font-weight": 600
+            }, `Trend ${trEnd.toFixed(1)}`));
+          }
+          // Current audit dot + value
+          const ax = sx(T_AUDIT);
+          const ay = sy(LATEST.score);
+          svg.appendChild(el("circle", { cx: ax, cy: ay, r: 4.2, fill: "#FFFFFF", stroke: "#0A6C67", "stroke-width": 2.2 }));
+          svg.appendChild(el("text", {
+            x: lx, y: ay + 4,
+            fill: "#0A6C67", "font-family": "JetBrains Mono, monospace", "font-size": 11.2, "font-weight": 700
+          }, `Index ${LATEST.score.toFixed(1)}`));
+        }
+
+        // End labels in Full Decade mode
+        if (isDecade) {
+          const ax = sx(T_AUDIT);
+          const ay = sy(LATEST.score);
+          svg.appendChild(el("circle", { cx: ax, cy: ay, r: 5, fill: "#0A6C67", stroke: "#FFFFFF", "stroke-width": 2 }));
+          svg.appendChild(el("line", { x1: ax, y1: ay + 6, x2: ax + 10, y2: ay + 24, stroke: "rgba(10,108,103,0.45)", "stroke-width": 1 }));
+          svg.appendChild(el("text", {
+            x: ax + 12, y: ay + 34,
+            fill: "#0A6C67", "font-family": "JetBrains Mono, monospace", "font-size": 10.5, "font-weight": 700,
+            stroke: "#FFFFFF", "stroke-width": 4.5, "paint-order": "stroke"
+          }, `${LATEST.score.toFixed(1)} (Dec 2026)`));
+
+          if (!isNarrow) {
+            const rx = sx(T1) + 10;
+            if (state.showLinear || state.showScurve) {
+              svg.appendChild(el("text", {
+                x: rx, y: sy(100) + 4,
+                fill: "#101820", "font-family": "JetBrains Mono, monospace", "font-size": 10.5, "font-weight": 700
+              }, "100 - 2035 target"));
+              if (state.showLinear) {
+                svg.appendChild(el("text", {
+                  x: rx, y: sy(100) + 18,
+                  fill: "#A96008", "font-family": "JetBrains Mono, monospace", "font-size": 9.8
+                }, "Linear (+9.5/yr)"));
+              }
+              if (state.showScurve) {
+                svg.appendChild(el("text", {
+                  x: rx, y: sy(100) + (state.showLinear ? 31 : 18),
+                  fill: "#1D5B8C", "font-family": "JetBrains Mono, monospace", "font-size": 9.8
+                }, "S-curve (logistic)"));
+              }
+            }
+            if (state.showTrend) {
+              const ty = sy(TREND_AT_2035);
+              svg.appendChild(el("text", {
+                x: rx, y: ty + 3.5,
+                fill: "#3F4B58", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 600
+              }, `~${Math.round(TREND_AT_2035)} at current pace`));
+              svg.appendChild(el("text", {
+                x: rx, y: ty + 16,
+                fill: "#647180", "font-family": "JetBrains Mono, monospace", "font-size": 9.2
+              }, `(+${AVG_RATE_YR.toFixed(1)}/yr -> ~${EST_ARRIVAL_YEAR})`));
+            }
+          }
+        }
+
+        // Crosshair group (updated dynamically without full redraw)
+        const crossG = el("g", { id: "crosshairGroup" });
+        const crossLine = el("line", {
+          id: "crossLine", y1: pad.top, y2: pad.top + ph,
+          stroke: "#101820", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0.35, visibility: "hidden"
+        });
+        crossG.appendChild(crossLine);
+        svg.appendChild(crossG);
+
+        // Event nodes
+        const nodesG = el("g", { id: "nodesGroup" });
+        const rBase = isDecade ? 2.5 : (isNarrow ? 3.5 : 4.2);
+        for (const ev of EVENTS) {
+          const cx = sx(ev.t);
+          const cy = sy(ev.score);
+          const fill = ev.kind === "setback" ? "#C2412D" : (ev.kind === "baseline" ? "#3F4B58" : "#0A6C67");
+          nodesG.appendChild(el("circle", {
+            cx, cy,
+            r: ev.landmark && !isDecade ? rBase + 0.9 : rBase,
+            fill,
+            stroke: "#FFFFFF",
+            "stroke-width": isDecade ? 1 : 1.7,
+            "data-idx": ev.index
+          }));
+        }
+        svg.appendChild(nodesG);
+
+        // Direct callout annotations in Zoom mode (desktop only, uncluttered)
+        if (!isDecade && !isNarrow && !state.yFull && !state.showPillars) {
+          const annG = el("g", { "pointer-events": "none" });
+          for (const ev of EVENTS) {
+            if (!ev.callout) continue;
+            const cx = sx(ev.t);
+            const cy = sy(ev.score);
+            const { text, dx, dy, anchor } = ev.callout;
+            const tx = cx + dx;
+            const ty = cy + dy;
+            const col = ev.kind === "setback" ? "#C2412D" : "#1F2A36";
+            annG.appendChild(el("line", {
+              x1: cx, y1: cy + (dy > 0 ? 6 : -6),
+              x2: tx, y2: ty + (dy > 0 ? -11 : 4),
+              stroke: ev.kind === "setback" ? "rgba(194,65,45,0.45)" : "rgba(16,24,32,0.28)",
+              "stroke-width": 1
+            }));
+            const lbl = el("text", {
+              x: tx, y: ty,
+              "text-anchor": anchor || "middle",
+              fill: col,
+              "font-family": "Plus Jakarta Sans, sans-serif",
+              "font-size": 10.8,
+              "font-weight": 600,
+              stroke: "#FFFFFF",
+              "stroke-width": 3.5,
+              "paint-order": "stroke"
+            }, text);
+            annG.appendChild(lbl);
+          }
+          svg.appendChild(annG);
+        }
+
+        // Active halo ring
+        const halo = el("circle", {
+          id: "activeHalo", r: 9.5, fill: "rgba(10, 108, 103, 0.14)",
+          stroke: "#0A6C67", "stroke-width": 2, "pointer-events": "none"
+        });
+        svg.appendChild(halo);
+
+        // Pointer capture overlay
+        const hit = el("rect", {
+          x: pad.left - 8, y: pad.top - 8,
+          width: pw + 16, height: ph + 16,
+          fill: "transparent", style: "cursor:crosshair;"
+        });
+        hit.addEventListener("pointermove", onPointerMove);
+        hit.addEventListener("pointerdown", onPointerMove);
+        hit.addEventListener("pointerleave", () => {
+          state.hovering = false;
+          tooltip.classList.remove("visible");
+          tooltip.setAttribute("aria-hidden", "true");
+          const cl = document.getElementById("crossLine");
+          if (cl) cl.setAttribute("visibility", "hidden");
+        });
+        hit.addEventListener("click", () => {
+          jumpToEvent(EVENTS[state.activeIdx].id);
+        });
+        svg.appendChild(hit);
+
+        updateActiveMarker();
+      }
+
+      function onPointerMove(e) {
+        if (!lastGeom) return;
+        const rect = svg.getBoundingClientRect();
+        const scaleX = lastGeom.W / rect.width;
+        const mx = (e.clientX - rect.left) * scaleX;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (const ev of EVENTS) {
+          const d = Math.abs(lastGeom.sx(ev.t) - mx);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = ev.index;
+          }
+        }
+        state.hovering = true;
+        if (bestIdx !== state.activeIdx) {
+          state.activeIdx = bestIdx;
+          updateInspector();
+        }
+        updateActiveMarker();
+      }
+
+      function updateActiveMarker() {
+        if (!lastGeom) return;
+        const ev = EVENTS[state.activeIdx];
+        const cx = lastGeom.sx(ev.t);
+        const cy = lastGeom.sy(ev.score);
+        const halo = document.getElementById("activeHalo");
+        const cl = document.getElementById("crossLine");
+        const col = ev.kind === "setback" ? "#C2412D" : (ev.kind === "baseline" ? "#3F4B58" : "#0A6C67");
+        const bg = ev.kind === "setback" ? "rgba(194,65,45,0.16)" : "rgba(10,108,103,0.15)";
+        if (halo) {
+          halo.setAttribute("cx", cx);
+          halo.setAttribute("cy", cy);
+          halo.setAttribute("stroke", col);
+          halo.setAttribute("fill", bg);
+        }
+        if (cl) {
+          cl.setAttribute("x1", cx);
+          cl.setAttribute("x2", cx);
+          cl.setAttribute("visibility", state.hovering ? "visible" : "hidden");
+        }
+
+        if (state.hovering && !lastGeom.isNarrow) {
+          const cls = ev.delta > 0 ? "pos" : (ev.delta < 0 ? "neg" : "flat");
+          const pDeltas = Object.entries(ev.deltas)
+            .map(([k, v]) => `${PILLAR_MAP[k].short} ${v > 0 ? "+" : ""}${v}`)
+            .join(", ") || "Baseline";
+          const trimWords = (str, max) => {
+            if (str.length <= max) return str;
+            const cut = str.slice(0, max).replace(/\s+\S*$/, "").replace(/[,;:\s-]+$/, "");
+            return cut + "...";
+          };
+          tooltip.innerHTML = `
+            <div class="tt-meta">
+              <span>${fmtDateUpper(ev.date)} · ${ev.tier}</span>
+              <span class="tt-delta ${cls}">${fmtSigned(ev.delta)}</span>
+            </div>
+            <div class="tt-title">${ev.title}</div>
+            <p class="tt-summary">${trimWords(ev.summary, 165)}</p>
+            <div class="tt-foot">
+              <span class="tt-score">Index ${ev.score.toFixed(2)}/100</span>
+              <span style="text-align:right;">${pDeltas}</span>
+            </div>
+          `;
+          tooltip.classList.add("visible");
+          tooltip.setAttribute("aria-hidden", "false");
+
+          const svgRect = svg.getBoundingClientRect();
+          const stageRect = stage.getBoundingClientRect();
+          const px = (cx / lastGeom.W) * svgRect.width + (svgRect.left - stageRect.left);
+          const py = (cy / lastGeom.H) * svgRect.height + (svgRect.top - stageRect.top);
+          const tw = tooltip.offsetWidth || 288;
+          const th = tooltip.offsetHeight || 135;
+
+          let left = px + 16;
+          if (left + tw > stageRect.width - 12) left = px - tw - 16;
+          left = Math.max(12, left);
+
+          let top = py - th / 2;
+          top = Math.max(10, Math.min(stageRect.height - th - 10, top));
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        }
+      }
+
+      function updateInspector() {
+        const ev = EVENTS[state.activeIdx];
+        document.getElementById("inspDate").textContent = fmtDateUpper(ev.date);
+        const dEl = document.getElementById("inspDelta");
+        dEl.textContent = ev.kind === "baseline" ? "START" : fmtSigned(ev.delta);
+        dEl.className = `ev-delta ${ev.delta > 0 ? "pos" : (ev.delta < 0 ? "neg" : "flat")}`;
+        document.getElementById("inspTitle").textContent = ev.title;
+        document.getElementById("inspScore").textContent = `· ${ev.score.toFixed(2)}/100`;
+        document.getElementById("inspCount").textContent = `${state.activeIdx + 1} / ${EVENTS.length}`;
+        document.getElementById("inspPrev").disabled = state.activeIdx === 0;
+        document.getElementById("inspNext").disabled = state.activeIdx === EVENTS.length - 1;
+      }
+
+      function setActive(idx) {
+        state.activeIdx = Math.max(0, Math.min(EVENTS.length - 1, idx));
+        updateInspector();
+        updateActiveMarker();
+      }
+
+      // Render Pillars grid
+      function renderPillars() {
+        const grid = document.getElementById("pillarsGrid");
+        const maxSpark = 28;
+        grid.innerHTML = PILLARS.map(p => {
+          const cur = LATEST.pillars[p.id];
+          const diff = cur - p.base;
+          const sw = 108, sh = 36;
+          let pts = "";
+          for (let i = 0; i < EVENTS.length; i++) {
+            const ev = EVENTS[i];
+            const x = ((ev.t - T0) / (T_AUDIT - T0)) * sw;
+            const y = sh - (ev.pillars[p.id] / maxSpark) * (sh - 6) - 3;
+            pts += (i === 0 ? "M" : "L") + `${x.toFixed(1)},${y.toFixed(1)}`;
+          }
+          const lastY = sh - (cur / maxSpark) * (sh - 6) - 3;
+          pts += `L${sw},${lastY.toFixed(1)}`;
+          const area = `${pts}L${sw},${sh}L0,${sh}Z`;
+          const count = EVENTS.filter(e => e.pillar === p.id && e.kind !== "baseline").length;
+
+          return `
+            <article class="pillar-card ${p.bottleneck ? "bottleneck" : ""}">
+              <div class="pillar-top">
+                <div class="pillar-id">
+                  <div class="pillar-icon" style="background:${p.bg};color:${p.color};">${p.icon}</div>
+                  <div>
+                    <h3>${p.name}</h3>
+                    ${p.bottleneck ? '<span class="bottleneck-tag">Primary bottleneck</span>' : ""}
+                  </div>
+                </div>
+                <span class="weight-badge">${Math.round(p.weight * 100)}% wt</span>
+              </div>
+              <div class="pillar-num-row">
+                <div>
+                  <div class="pillar-score">${cur} <span>/ 100</span></div>
+                  <div class="pillar-delta" style="color:${p.color};">${diff >= 0 ? "+" : ""}${diff} since Apr 2025 (${p.base})</div>
+                </div>
+                <svg class="sparkline" viewBox="0 0 ${sw} ${sh}" aria-hidden="true">
+                  <path d="${area}" fill="${p.bg}"/>
+                  <path d="${pts}" fill="none" stroke="${p.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                  <circle cx="${sw}" cy="${lastY.toFixed(1)}" r="2.8" fill="${p.color}"/>
+                </svg>
+              </div>
+              <div class="pillar-bar" aria-hidden="true">
+                <div class="pillar-bar-fill" style="width:${cur}%;background:${p.color};"></div>
+                <div class="pillar-bar-base" style="left:${p.base}%;" title="Apr 2025 baseline: ${p.base}"></div>
+              </div>
+              <p class="pillar-note">${p.note}</p>
+              <div class="pillar-foot">
+                <span class="mono" style="font-size:0.7rem;color:var(--muted);">${count} logged events</span>
+                <button type="button" class="pillar-link-btn" data-filter-pillar="${p.id}">Filter ledger &rarr;</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-filter-pillar]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.filterKind = "all";
+            state.filterPillar = btn.getAttribute("data-filter-pillar");
+            renderFilters();
+            renderLedger();
+            document.getElementById("ledger").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      // Filters & Ledger
+      function renderFilters() {
+        const wins = EVENTS.filter(e => e.kind === "win").length;
+        const setbacks = EVENTS.filter(e => e.kind === "setback").length;
+        const kinds = [
+          { id: "all", label: `All (${EVENTS.length})` },
+          { id: "win", label: `Breakthroughs (${wins})`, dot: "#0A6C67" },
+          { id: "setback", label: `Setbacks (${setbacks})`, dot: "#C2412D" }
+        ];
+        const kWrap = document.getElementById("kindFilters");
+        kWrap.innerHTML = kinds.map(k => `
+          <button type="button" class="filter-pill" data-kind="${k.id}" aria-pressed="${state.filterKind === k.id}">
+            ${k.dot ? `<span class="fp-dot" style="background:${k.dot};"></span>` : ""}${k.label}
+          </button>
+        `).join("");
+        kWrap.querySelectorAll("[data-kind]").forEach(b => {
+          b.addEventListener("click", () => {
+            state.filterKind = b.getAttribute("data-kind");
+            renderFilters();
+            renderLedger();
+          });
+        });
+
+        const pWrap = document.getElementById("pillarFilters");
+        const pItems = [{ id: "all", short: "All pillars" }, ...PILLARS];
+        pWrap.innerHTML = pItems.map(p => `
+          <button type="button" class="filter-pill" data-pillar="${p.id}" aria-pressed="${state.filterPillar === p.id}">
+            ${p.color ? `<span class="fp-dot" style="background:${p.color};"></span>` : ""}${p.short}
+          </button>
+        `).join("");
+        pWrap.querySelectorAll("[data-pillar]").forEach(b => {
+          b.addEventListener("click", () => {
+            state.filterPillar = b.getAttribute("data-pillar");
+            renderFilters();
+            renderLedger();
+          });
+        });
+      }
+
+      function renderLedger() {
+        let list = EVENTS.filter(ev => {
+          if (state.filterKind !== "all" && ev.kind !== state.filterKind) return false;
+          if (state.filterPillar !== "all") {
+            const touches = ev.pillar === state.filterPillar || Object.prototype.hasOwnProperty.call(ev.deltas, state.filterPillar);
+            if (!touches) return false;
+          }
+          return true;
+        });
+
+        if (state.sort === "newest") list.sort((a, b) => b.index - a.index);
+        else if (state.sort === "oldest") list.sort((a, b) => a.index - b.index);
+        else if (state.sort === "impact") list.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta) || b.index - a.index);
+        else if (state.sort === "credibility") list.sort((a, b) => b.cred - a.cred || b.index - a.index);
+
+        document.getElementById("ledgerStatus").textContent =
+          `Showing ${list.length} of ${EVENTS.length} dated entries` +
+          (state.filterPillar !== "all" ? ` affecting ${PILLAR_MAP[state.filterPillar].name}` : "") +
+          (state.filterKind !== "all" ? ` (${state.filterKind === "win" ? "breakthroughs" : "setbacks"})` : "");
+
+        const grid = document.getElementById("ledgerGrid");
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">No entries match that filter combination.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(ev => {
+          const p = PILLAR_MAP[ev.pillar];
+          const cls = ev.kind === "setback" ? "setback" : (ev.kind === "baseline" ? "baseline" : (ev.landmark ? "landmark" : ""));
+          const dCls = ev.delta > 0 ? "pos" : (ev.delta < 0 ? "neg" : "flat");
+          const dText = ev.kind === "baseline" ? "5.00 start" : `${fmtSigned(ev.delta)} pts`;
+          const pChips = Object.entries(ev.deltas)
+            .map(([k, v]) => `<span class="p-chip">${PILLAR_MAP[k].short} ${v > 0 ? "+" : ""}${v}</span>`)
+            .join("") || `<span class="p-chip">Baseline</span>`;
+
+          return `
+            <article class="event-card ${cls}" id="ev-${ev.id}">
+              <div class="ev-meta">
+                <div class="ev-meta-left">
+                  <span class="ev-date">${fmtDateUpper(ev.date)}</span>
+                  <span class="ev-pillar"><span class="fp-dot" style="background:${p.color};"></span>${p.short}</span>
+                  <span class="ev-tier">${ev.tier}</span>
+                </div>
+                <span class="ev-delta ${dCls}">${dText}</span>
+              </div>
+              <h3>${ev.title}</h3>
+              <p class="ev-body">
+                ${ev.summary}
+                ${ev.caveat ? `<span class="ev-caveat">Caveat: ${ev.caveat}</span>` : ""}
+              </p>
+              <div class="ev-foot">
+                <div class="ev-tags">
+                  ${pChips}
+                  <span class="cred-chip">Credibility ${ev.cred}/10</span>
+                </div>
+                <div class="ev-actions">
+                  <button type="button" class="plot-jump" data-plot-idx="${ev.index}">On curve &uarr;</button>
+                  <a class="src-link" href="${ev.sourceUrl}" target="_blank" rel="noopener noreferrer">${ev.sourceLabel} &#8599;</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-plot-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-plot-idx"));
+            if (state.range === "decade") {
+              state.range = "zoom";
+              state.showTrend = false;
+              syncChartButtons();
+              renderChart();
+            }
+            setActive(idx);
+            document.getElementById("curve").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function jumpToEvent(id) {
+        let card = document.getElementById(`ev-${id}`);
+        if (!card) {
+          state.filterKind = "all";
+          state.filterPillar = "all";
+          renderFilters();
+          renderLedger();
+          card = document.getElementById(`ev-${id}`);
+        }
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.remove("flash");
+          void card.offsetWidth;
+          card.classList.add("flash");
+          setTimeout(() => card.classList.remove("flash"), 2000);
+        }
+      }
+
+      // Weights table & Sources list
+      function renderMethodTables() {
+        const tbody = document.getElementById("weightsBody");
+        tbody.innerHTML = PILLARS.map(p => {
+          const cur = LATEST.pillars[p.id];
+          const diff = cur - p.base;
+          return `
+            <tr>
+              <td><span class="fp-dot" style="background:${p.color};display:inline-block;margin-right:6px;"></span>${p.name}</td>
+              <td class="num">${Math.round(p.weight * 100)}%</td>
+              <td class="num">${p.base}</td>
+              <td class="num"><strong>${cur}</strong></td>
+              <td class="num" style="color:${p.color};">+${diff}</td>
+            </tr>
+          `;
+        }).join("") + `
+          <tr style="background:var(--paper-deep);font-weight:700;">
+            <td>Composite index</td>
+            <td class="num">100%</td>
+            <td class="num">${BASE_SCORE.toFixed(1)}</td>
+            <td class="num">${LATEST.score.toFixed(1)}</td>
+            <td class="num" style="color:var(--teal);">+${(LATEST.score - BASE_SCORE).toFixed(1)}</td>
+          </tr>
+        `;
+
+        const ol = document.getElementById("sourcesList");
+        ol.innerHTML = EVENTS.map(ev => `
+          <li>
+            <a href="${ev.sourceUrl}" target="_blank" rel="noopener noreferrer">${ev.sourceTitle}</a>
+            <span class="src-meta"> (${fmtDate(ev.date)})</span>
+          </li>
+        `).join("") + COMPANION_SOURCES.map(c => `
+          <li>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer">${c.title}</a>
+            <span class="src-meta"> (companion)</span>
+          </li>
+        `).join("");
+
+        const det = document.getElementById("sources");
+        det.addEventListener("toggle", () => {
+          det.querySelector(".sum-hint").textContent = det.open ? "Collapse list" : "Expand list";
+        });
+      }
+
+      // Wire controls
+      document.getElementById("btnRangeZoom").addEventListener("click", () => {
+        state.range = "zoom";
+        state.showTrend = false;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("btnRangeDecade").addEventListener("click", () => {
+        state.range = "decade";
+        state.showTrend = true;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("togLinear").addEventListener("click", () => {
+        state.showLinear = !state.showLinear;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("togScurve").addEventListener("click", () => {
+        state.showScurve = !state.showScurve;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("togTrend").addEventListener("click", () => {
+        state.showTrend = !state.showTrend;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("togPillars").addEventListener("click", () => {
+        state.showPillars = !state.showPillars;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("togV1").addEventListener("click", () => {
+        state.showV1 = !state.showV1;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("btnYScale").addEventListener("click", () => {
+        if (state.range === "decade") return;
+        state.yFull = !state.yFull;
+        syncChartButtons();
+        renderChart();
+      });
+      document.getElementById("inspPrev").addEventListener("click", () => setActive(state.activeIdx - 1));
+      document.getElementById("inspNext").addEventListener("click", () => setActive(state.activeIdx + 1));
+      document.getElementById("inspJump").addEventListener("click", () => jumpToEvent(EVENTS[state.activeIdx].id));
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        state.sort = e.target.value;
+        renderLedger();
+      });
+      svg.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); setActive(state.activeIdx - 1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); setActive(state.activeIdx + 1); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jumpToEvent(EVENTS[state.activeIdx].id); }
+      });
+
+      // Boot
+      initHero();
+      updateClock();
+      setInterval(updateClock, 60000);
+      initPillarLegend();
+      syncChartButtons();
+      renderChart();
+      updateInspector();
+      renderPillars();
+      renderFilters();
+      renderLedger();
+      renderMethodTables();
+
+      let resizeTimer = null;
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(renderChart, 60);
+        }).observe(stage);
+      } else {
+        window.addEventListener("resize", renderChart);
+      }
+    })();
+  </script>
 </body>
 </html>
