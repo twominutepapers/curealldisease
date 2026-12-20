@@ -620,7 +620,7 @@
     <footer>
       <p>Just a fun, speculative estimate. At least it's not selling you a subscription or showing you ads, ha. Checkmate, internet bloat! Updated every sometimes, so check back often. December 20, 2026.</p>
       <div class="foot-actions">
-        <a id="postX" href="https://x.com/intent/tweet?text=Can%20AI%20help%20cure%20all%20disease%20by%202035%3F&url=https%3A%2F%2Fcurealldisease.com%2F" target="_blank" rel="noopener noreferrer">Share on X</a>
+        <button type="button" id="postX">Share on X</button>
         <span aria-hidden="true">·</span>
         <button type="button" id="copyLinkBtn">Copy link</button>
       </div>
@@ -1598,8 +1598,11 @@
 
       const postX = document.getElementById("postX");
       if (postX) {
-        const shareText = "Can AI help cure all disease by 2035? Currently estimated at " + fmtPct(CURRENT_PROGRESS) + ".";
-        postX.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent("https://curealldisease.com/");
+        postX.addEventListener("click", () => {
+          const shareText = "Can AI help cure all disease by 2035? Currently estimated at " + fmtPct(CURRENT_PROGRESS) + ".";
+          const xUrl = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent("https://curealldisease.com/");
+          window.open(xUrl, "_blank", "noopener,noreferrer");
+        });
       }
 
       const copyBtn = document.getElementById("copyLinkBtn");
