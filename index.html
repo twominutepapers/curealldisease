@@ -525,18 +525,11 @@
       text-decoration-color: var(--muted);
     }
 
-    .views {
-      opacity: 0.55;
-      line-height: 0;
-    }
-
-    :root[data-theme="dark"] .views {
-      opacity: 0.72;
-    }
-
-    .views img {
-      height: 20px;
-      width: auto;
+    .view-count {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
     }
 
     @media (max-width: 580px) {
@@ -624,9 +617,7 @@
         <span aria-hidden="true">·</span>
         <button type="button" id="copyLinkBtn">Copy link</button>
       </div>
-      <div class="views">
-        <img src="https://visitor-badge.laobi.icu/badge?page_id=curealldisease.com" alt="Page views">
-      </div>
+      <div class="view-count" id="viewCount" aria-label="Page views"></div>
     </footer>
   </main>
 
@@ -1656,6 +1647,24 @@
         };
         if (mq.addEventListener) mq.addEventListener("change", onSysTheme);
       }
+
+      // Async plain-text view counter (carries over 3,221 prior views; only increments on live domain)
+      (function loadViews() {
+        const VIEW_OFFSET = 3221;
+        const el = document.getElementById("viewCount");
+        if (!el || !window.fetch) return;
+        const host = location.hostname;
+        const isLive = host === "curealldisease.com" || host === "www.curealldisease.com";
+        const apiUrl = "https://abacus.jasoncameron.dev/" + (isLive ? "hit" : "get") + "/curealldisease.com/views";
+        fetch(apiUrl, { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : (r.status === 404 ? { value: 0 } : null)))
+          .then((d) => {
+            if (!d || typeof d.value !== "number") return;
+            const count = VIEW_OFFSET + d.value;
+            el.textContent = count.toLocaleString("en-US") + " views";
+          })
+          .catch(() => {});
+      })();
 
       updateStats();
       renderSourceList();
