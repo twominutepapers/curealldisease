@@ -158,11 +158,17 @@
     }
 
     .intro {
-      margin: 0;
-      max-width: 64ch;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.55;
+      margin: 14px 0 0;
+      padding: 2px 0 2px 15px;
+      border-left: 2.5px solid var(--accent);
+      max-width: 62ch;
+      font-size: clamp(16.5px, 2.2vw, 18px);
+      color: var(--ink);
+      line-height: 1.52;
+    }
+
+    .intro strong {
+      font-weight: 600;
     }
 
     .stats {
@@ -509,9 +515,7 @@
         <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch color theme">Dark</button>
       </div>
       <p class="intro">
-        In April 2025, DeepMind CEO Demis Hassabis said AI might help cure all diseases
-        "within the next decade or so" (<a href="https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/" target="_blank" rel="noopener noreferrer">60 Minutes</a>).
-        Here is a plain, honest estimate of where things stand.
+        In April 2025, DeepMind CEO and Nobel Laureate <strong>Demis Hassabis</strong> said AI might help cure all diseases <strong>"within the next decade or so"</strong> (<a href="https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/" target="_blank" rel="noopener noreferrer">60 Minutes</a>). Here is a plain, honest estimate of where things stand.
       </p>
     </header>
 
@@ -568,7 +572,7 @@
     </section>
 
     <footer>
-      <p>This is just a fun, speculative estimate. But at least it's not selling you a subscription or showing you ads. Yipee! Updated every sometimes. December 20, 2026.</p>
+      <p>This is just a fun, speculative estimate. But at least it's not selling you a subscription or showing you ads, ha! Updated every sometimes. December 20, 2026.</p>
       <div class="views">
         <img src="https://visitor-badge.laobi.icu/badge?page_id=curealldisease.com" alt="Page views">
       </div>
