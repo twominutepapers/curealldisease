@@ -566,7 +566,7 @@
       </p>
 
       <details class="sources">
-        <summary>All 12 milestones and sources</summary>
+        <summary id="sourcesSummary">All 12 milestones and sources</summary>
         <ul class="milestone-list" id="milestoneList"></ul>
       </details>
     </section>
@@ -819,9 +819,12 @@
           fmtYrsMos(elapsedDays) + " elapsed \u00b7 " + fmtYrsMos(remainDays) + " left";
       }
 
-      // Populate collapsible milestone & source list (newest first? Chronological matches chart!)
+      // Populate collapsible milestone & source list
       function renderSourceList() {
         const ul = document.getElementById("milestoneList");
+        const count = POINTS.filter((p) => p.kind !== "base").length;
+        const sumEl = document.getElementById("sourcesSummary");
+        if (sumEl) sumEl.textContent = "All " + count + " milestones and sources";
         const frag = document.createDocumentFragment();
         POINTS.forEach((p) => {
           if (p.kind === "base") return;
@@ -907,26 +910,36 @@
         const pw = W - pad.l - pad.r;
         const ph = H - pad.t - pad.b;
 
+        const progLeftNow = Math.round((100 - CURRENT_PROGRESS) * 10) / 10;
         const svg = svgEl("svg", {
           viewBox: "0 0 " + W + " " + H,
           class: "chart-svg",
           role: "img",
           "aria-label": mode === "zoom"
-            ? "Progress toward curing all disease from April 2025 to December 2026, rising from 5% to 15% with key milestones labeled"
-            : "Ten-year progress view from April 2025 to April 2035 showing 15% progress so far and 85% remaining"
+            ? "Progress toward curing all disease from April 2025, reaching " + fmtPct(CURRENT_PROGRESS) + " with key milestones labeled"
+            : "Ten-year progress view from April 2025 to April 2035 showing " + fmtPct(CURRENT_PROGRESS) + " progress so far and " + fmtPct(progLeftNow) + " remaining"
         });
 
         const xMin = START_MS;
+        const zoomSpan = Math.max(MS_DAY * 30, UPDATED_MS - START_MS);
         const xMax = mode === "zoom"
-          ? parseDate("2027-01-14")
+          ? UPDATED_MS + Math.max(MS_DAY * 25, Math.round(zoomSpan * 0.041))
           : END_MS;
-        const yMax = mode === "zoom" ? 25 : 100;
+        const zoomPaceVal = BASELINE + ((UPDATED_MS - START_MS) / (END_MS - START_MS)) * (100 - BASELINE);
+        const zoomYMax = Math.max(25, Math.min(100, Math.ceil((Math.max(CURRENT_PROGRESS, zoomPaceVal) + 3) / 5) * 5));
+        const yMax = mode === "zoom" ? zoomYMax : 100;
 
         const xOf = (ms) => pad.l + ((ms - xMin) / (xMax - xMin)) * pw;
         const yOf = (v) => pad.t + ph - (v / yMax) * ph;
 
         // Horizontal gridlines & Y labels (always starts at 0%)
-        const yTicks = mode === "zoom" ? [0, 5, 10, 15, 20, 25] : [0, 25, 50, 75, 100];
+        const yTicks = [];
+        if (mode === "zoom") {
+          const step = zoomYMax <= 35 ? 5 : 10;
+          for (let v = 0; v <= zoomYMax; v += step) yTicks.push(v);
+        } else {
+          yTicks.push(0, 25, 50, 75, 100);
+        }
         yTicks.forEach((v) => {
           const y = yOf(v);
           svg.appendChild(svgEl("line", {
@@ -1318,9 +1331,9 @@
               "stroke-width": 1
             }));
 
-            // Highlight box showing current zoomed window (2025-2026, 0-25%)
+            // Highlight box showing current zoomed window
             const zRight = ixOf(UPDATED_MS);
-            const zTop = iyOf(25);
+            const zTop = iyOf(zoomYMax);
             g.appendChild(svgEl("rect", {
               x: ix + ip.l,
               y: zTop,
